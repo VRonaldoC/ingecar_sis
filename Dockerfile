@@ -1,4 +1,4 @@
-# Etapa 1: Construcción usando Maven Wrapper y Corretto 21
+# Etapa 1: Construcción usando Maven Wrapper y Amazon Corretto 21
 FROM maven:3.9.9-amazoncorretto-21 AS build
 WORKDIR /app
 COPY . .
