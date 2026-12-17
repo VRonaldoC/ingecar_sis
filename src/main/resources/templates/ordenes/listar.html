@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Órdenes - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/ordenes-list.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -50,6 +51,12 @@
 
     <main class="dashboard-main">
         <div class="container">
+            <div th:if="${mensaje}" class="flash flash-success" role="status">
+                <i class="fas fa-check-circle"></i> [[${mensaje}]]
+            </div>
+            <div th:if="${error}" class="flash flash-error" role="alert">
+                <i class="fas fa-exclamation-circle"></i> [[${error}]]
+            </div>
             <!-- Header de página -->
             <div class="page-header">
                 <div class="page-title">
@@ -69,7 +76,7 @@
                     <h3><i class="fas fa-list"></i> Lista de Órdenes</h3>
                     <div class="table-tools">
                         <div class="search-box">
-                            <input type="text" class="search-input" placeholder="Buscar orden...">
+                            <input type="text" class="search-input" aria-label="Buscar orden" placeholder="Buscar orden...">
                             <i class="fas fa-search search-icon"></i>
                         </div>
                     </div>
@@ -93,8 +100,8 @@
                             <tr th:each="o : ${ordenes}">
                                 <td>#[[${o.idOrden}]]</td>
                                 <td>
-                                    <span th:if="${o.vehiculo}">[[${o.vehiculo.placa}]]</span>
-                                    <span th:unless="${o.vehiculo}" style="color:#999;">-</span>
+                                    <span th:if="${o.vehiculo}" class="plate-chip">[[${o.vehiculo.placa}]]</span>
+                                    <span th:unless="${o.vehiculo}" class="text-muted">-</span>
                                 </td>
                                 <td>
                                     <span th:if="${o.cliente}">[[${o.cliente.nombreCompleto}]]</span>
@@ -102,28 +109,16 @@
                                 </td>
                                 <td th:text="${#temporals.format(o.fechaIngreso, 'dd/MM/yy')}"></td>
                                 <td>
-                                    <span th:switch="${o.estado}">
-                                        <span th:case="'pendiente'" class="status status-pendiente">
-                                            <i class="fas fa-clock"></i> Pendiente
-                                        </span>
-                                        <span th:case="'en_proceso'" class="status status-proceso">
-                                            <i class="fas fa-cogs"></i> En Proceso
-                                        </span>
-                                        <span th:case="'proceso'" class="status status-proceso">
-                                            <i class="fas fa-cogs"></i> En Proceso
-                                        </span>
-                                        <span th:case="'completado'" class="status status-completado">
-                                            <i class="fas fa-check-circle"></i> Completado
-                                        </span>
-                                        <span th:case="'entregado'" class="status status-entregado">
-                                            <i class="fas fa-check-double"></i> Entregado
-                                        </span>
-                                        <span th:case="*" class="status">
-                                            <i class="fas fa-question-circle"></i> [[${o.estado}]]
-                                        </span>
+                                    <span class="status"
+                                          th:classappend="${'status-' + #strings.replace(#strings.toLowerCase(o.estado.name()), 'en_proceso', 'proceso')}"
+                                          th:switch="${o.estado.name()}">
+                                        <span th:case="'pendiente'"><i class="fas fa-clock"></i> Pendiente</span>
+                                        <span th:case="'en_proceso'"><i class="fas fa-cogs"></i> En proceso</span>
+                                        <span th:case="'completado'"><i class="fas fa-check-circle"></i> Completado</span>
+                                        <span th:case="'entregado'"><i class="fas fa-check-double"></i> Entregado</span>
                                     </span>
                                 </td>
-                                <td>S/ [[${o.costoTotal != null ? o.costoTotal : '0.00'}]]</td>
+                                <td>S/ [[${o.costoTotal != null ? #numbers.formatDecimal(o.costoTotal, 1, 2) : '0.00'}]]</td>
                                 <td>
                                     <div class="actions">
                                         <a th:href="@{/ordenes/id/{id}(id=${o.idOrden})}" class="btn-action btn-view">
@@ -142,13 +137,17 @@
                                         </a>
                                         <a th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${o.idOrden}, estado='en_proceso')}" 
                                            class="btn-action btn-process"
-                                           th:if="${o.estado == 'pendiente'}"
+                                           th:if="${o.pendiente}"
+                                           title="Pasar a En Proceso"
+                                           aria-label="Pasar a En Proceso"
                                            onclick="return confirm('¿Cambiar orden a En Proceso?');">
                                             <i class="fas fa-play"></i>
                                         </a>
                                         <a th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${o.idOrden}, estado='completado')}" 
                                            class="btn-action btn-complete"
-                                           th:if="${o.estado == 'en_proceso' or o.estado == 'proceso'}"
+                                           th:if="${o.enProceso}"
+                                           title="Marcar como completada"
+                                           aria-label="Marcar como completada"
                                            onclick="return confirm('¿Marcar orden como completada?');">
                                             <i class="fas fa-check"></i>
                                         </a>
@@ -160,7 +159,11 @@
                                     <div class="empty-state">
                                         <i class="fas fa-clipboard-list"></i>
                                         <h4>No hay órdenes registradas</h4>
-                                        <p>Comienza creando una nueva orden desde la sección de clientes.</p>
+                                        <p>Comienza creando una nueva orden desde la ficha de un cliente.</p>
+                                        <a href="/clientes" class="btn-new">
+                                            <i class="fas fa-users"></i>
+                                            Ir a Clientes
+                                        </a>
                                     </div>
                                 </td>
                             </tr>
@@ -174,7 +177,7 @@
 
     <footer class="dashboard-footer-main">
         <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2025</p>
+            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
             <div class="footer-links">
                 <span><i class="fas fa-phone"></i> 921230909</span>
                 <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>

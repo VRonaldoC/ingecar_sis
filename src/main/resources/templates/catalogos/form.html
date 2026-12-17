@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title th:text="${servicio.idServicio} ? 'Editar Servicio' : 'Nuevo Servicio'">Servicio - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/catalogo-form.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -73,47 +74,47 @@
                         
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="nombreServicio">
                                     <i class="fas fa-tag"></i>
                                     Nombre del Servicio
                                     <span class="required">*</span>
                                 </label>
                                 <div class="input-with-icon">
                                     <i class="fas fa-file-signature"></i>
-                                    <input type="text" th:field="*{nombreServicio}" class="form-control" required 
+                                    <input type="text" th:field="*{nombreServicio}" id="nombreServicio" class="form-control" required 
                                            placeholder="Ej: Cambio de aceite y filtro">
                                 </div>
                                 <div class="form-hint">Nombre descriptivo del servicio</div>
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="precioReferencial">
                                     <i class="fas fa-dollar-sign"></i>
                                     Precio Referencial
                                 </label>
                                 <div class="input-with-icon">
                                     <i class="fas fa-money-bill-wave"></i>
-                                    <input type="number" step="0.01" th:field="*{precioReferencial}" class="form-control" 
+                                    <input type="number" step="0.01" th:field="*{precioReferencial}" id="precioReferencial" class="form-control" 
                                            placeholder="0.00">
                                 </div>
                                 <div class="form-hint">Precio sugerido en soles (S/)</div>
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="tiempoEstimadoHoras">
                                     <i class="fas fa-clock"></i>
                                     Tiempo Estimado
                                 </label>
                                 <div class="input-with-icon">
                                     <i class="fas fa-hourglass-half"></i>
-                                    <input type="number" th:field="*{tiempoEstimadoHoras}" class="form-control" 
+                                    <input type="number" th:field="*{tiempoEstimadoHoras}" id="tiempoEstimadoHoras" class="form-control" 
                                            placeholder="Ej: 2">
                                 </div>
                                 <div class="form-hint">Horas aproximadas de trabajo</div>
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="estado">
                                     <i class="fas fa-toggle-on"></i>
                                     Estado
                                 </label>
@@ -129,13 +130,13 @@
                         </div>
 
                         <div class="form-group full-width">
-                            <label class="form-label">
+                            <label class="form-label" for="descripcion">
                                 <i class="fas fa-align-left"></i>
                                 Descripción Detallada
                             </label>
                             <div class="textarea-with-icon">
                                 <i class="fas fa-file-alt"></i>
-                                <textarea th:field="*{descripcion}" class="form-control" rows="4" 
+                                <textarea th:field="*{descripcion}" id="descripcion" class="form-control" rows="4" 
                                           placeholder="Describa en detalle el servicio, procedimientos, materiales requeridos..."></textarea>
                             </div>
                             <div class="form-hint">Incluya pasos del procedimiento y recomendaciones</div>
@@ -193,7 +194,7 @@
 
     <footer class="dashboard-footer-main">
         <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2025</p>
+            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
             <div class="footer-links">
                 <span><i class="fas fa-phone"></i> 921230909</span>
                 <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>

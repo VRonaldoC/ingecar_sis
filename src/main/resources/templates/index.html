@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>INGECAR - Panel de Control</title>
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,9 +77,6 @@
                             Ver todos <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
-                    <div class="card-bg-img">
-                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Clientes">
-                    </div>
                 </div>
 
                 <div class="stat-card pending-card">
@@ -92,9 +90,6 @@
                             Gestionar <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
-                    <div class="card-bg-img">
-                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Pendientes">
-                    </div>
                 </div>
 
                 <div class="stat-card process-card">
@@ -103,11 +98,8 @@
                     </div>
                     <div class="stat-content">
                         <h3 class="stat-number">[[${ordenesCompletadas}]]</h3>
-                        <p class="stat-title">Ordenes Completadas</p>
-                        <p class="stat-desc">En taller actualmente</p>
-                    </div>
-                    <div class="card-bg-img">
-                        <img src="https://images.unsplash.com/photo-1565689221354-d87f85d4aee2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="En Proceso">
+                        <p class="stat-title">Órdenes Completadas</p>
+                        <p class="stat-desc">Listas para entregar</p>
                     </div>
                 </div>
 
@@ -118,10 +110,7 @@
                     <div class="stat-content">
                         <h3 class="stat-number">[[${ordenesEntregadas}]]</h3>
                         <p class="stat-title">Órdenes Entregadas</p>
-                        <p class="stat-desc">Al Cliente</p>
-                    </div>
-                    <div class="card-bg-img">
-                        <img src="https://images.unsplash.com/photo-1603575448878-868a20723f5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Completadas">
+                        <p class="stat-desc">Ya entregadas al cliente</p>
                     </div>
                 </div>
             </div>
@@ -132,10 +121,10 @@
                 <div class="actions-grid">
                     <a href="/ordenes" class="action-card">
                         <div class="action-icon new-order">
-                            <i class="fas fa-plus-circle"></i>
+                            <i class="fas fa-clipboard-list"></i>
                         </div>
-                        <h4>Nueva Orden</h4>
-                        <p>Crear nueva orden de servicio</p>
+                        <h4>Órdenes</h4>
+                        <p>Gestionar órdenes de servicio</p>
                     </a>
                     
                     <a href="/clientes/nuevo" class="action-card">
@@ -164,23 +153,6 @@
                 </div>
             </div>
 
-            <!-- Pie de página del dashboard -->
-            <div class="dashboard-footer">
-                <div class="footer-stats">
-                    <div class="footer-stat">
-                        <i class="fas fa-car"></i>
-                        <span>Sistema activo</span>
-                    </div>
-                    <div class="footer-stat">
-                        <i class="fas fa-shield-alt"></i>
-                        <span>Seguro</span>
-                    </div>
-                    <div class="footer-stat">
-                        <i class="fas fa-bolt"></i>
-                        <span>Rápido</span>
-                    </div>
-                </div>
-            </div>
         </div>
     </main>
 

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Orden #[[${orden.idOrden}]] - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/ordenes-detalle.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -77,13 +78,12 @@
                         Estado
                     </div>
                     <div class="info-value">
-                        <span th:switch="${orden.estado}">
-                            <span th:case="'pendiente'" class="order-status status-pendiente">Pendiente</span>
-                            <span th:case="'en_proceso'" class="order-status status-proceso">En Proceso</span>
-                            <span th:case="'proceso'" class="order-status status-proceso">En Proceso</span>
-                            <span th:case="'completado'" class="order-status status-completado">Completado</span>
-                            <span th:case="'entregado'" class="order-status status-entregado">Entregado</span>
-                            <span th:case="*" class="order-status">[[${orden.estado}]]</span>
+                        <span th:switch="${orden.estado.name()}"
+                              th:classappend="${'order-status status-' + #strings.replace(#strings.toLowerCase(orden.estado.name()), 'en_proceso', 'proceso')}">
+                            <span th:case="'pendiente'">Pendiente</span>
+                            <span th:case="'en_proceso'">En proceso</span>
+                            <span th:case="'completado'">Completado</span>
+                            <span th:case="'entregado'">Entregado</span>
                         </span>
                     </div>
                 </div>
@@ -150,7 +150,7 @@
                         <i class="fas fa-car-side"></i>
                         Placa
                     </div>
-                    <div class="info-value">[[${orden.vehiculo.placa}]]</div>
+                    <div class="info-value"><span class="plate-chip">[[${orden.vehiculo.placa}]]</span></div>
                 </div>
                 <div class="info-item">
                     <div class="info-label">
@@ -190,7 +190,7 @@
                         <i class="fas fa-tools"></i>
                         Subtotal Servicios
                     </div>
-                    <div class="info-value">S/ [[${orden.costoTotal != null ? orden.costoTotal : '0.00'}]]</div>
+                    <div class="info-value">S/ [[${orden.costoTotal != null ? #numbers.formatDecimal(orden.costoTotal, 1, 2) : '0.00'}]]</div>
                 </div>
                 <div class="info-item">
                     <div class="info-label">
@@ -235,8 +235,8 @@
                     <tr th:each="d : ${detalles}">
                         <td>[[${d.servicio.nombreServicio}]]</td>
                         <td>[[${d.cantidad}]]</td>
-                        <td>S/ [[${d.precioUnitario}]]</td>
-                        <td>S/ [[${d.subtotal}]]</td>
+                        <td>S/ [[${d.precioUnitario != null ? #numbers.formatDecimal(d.precioUnitario, 1, 2) : '0.00'}]]</td>
+                        <td>S/ [[${d.subtotal != null ? #numbers.formatDecimal(d.subtotal, 1, 2) : '0.00'}]]</td>
                     </tr>
                     <tr th:if="${detalles.empty}">
                         <td colspan="4" style="text-align:center;color:#666;padding:2rem;">
@@ -247,7 +247,7 @@
                 <tfoot th:if="${!detalles.empty}">
                     <tr style="font-weight:700;background:#f8f9fa;">
                         <td colspan="3" style="text-align:right;">Total:</td>
-                        <td>S/ [[${orden.costoTotal != null ? orden.costoTotal : '0.00'}]]</td>
+                        <td>S/ [[${orden.costoTotal != null ? #numbers.formatDecimal(orden.costoTotal, 1, 2) : '0.00'}]]</td>
                     </tr>
                 </tfoot>
             </table>
@@ -257,24 +257,28 @@
         <div class="info-card">
             <h3><i class="fas fa-sync-alt"></i> Cambiar Estado</h3>
             <div class="status-actions">
-                <a th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${orden.idOrden}, estado='en_proceso')}" 
-                   class="status-btn process"
-                   th:disabled="${orden.estado == 'entregado'}">
+                <a th:if="${!orden.entregado}"
+                   th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${orden.idOrden}, estado='en_proceso')}" 
+                   class="status-btn process">
                     <i class="fas fa-cogs"></i>
                     En Proceso
                 </a>
-                <a th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${orden.idOrden}, estado='completado')}" 
-                   class="status-btn complete"
-                   th:disabled="${orden.estado == 'entregado'}">
+                <a th:if="${!orden.entregado}"
+                   th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${orden.idOrden}, estado='completado')}" 
+                   class="status-btn complete">
                     <i class="fas fa-check-circle"></i>
                     Completado
                 </a>
-                <a th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${orden.idOrden}, estado='entregado')}" 
-                   class="status-btn deliver"
-                   th:disabled="${orden.estado == 'entregado'}">
+                <a th:if="${!orden.entregado}"
+                   th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${orden.idOrden}, estado='entregado')}" 
+                   class="status-btn deliver">
                     <i class="fas fa-truck"></i>
                     Entregado
                 </a>
+                <span th:if="${orden.entregado}" class="status-btn delivered-note">
+                    <i class="fas fa-check-double"></i>
+                    Orden entregada: no admite más cambios de estado
+                </span>
             </div>
         </div>
     </main>

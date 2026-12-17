@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Consultar Estado - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/consulta-estado.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,8 +21,8 @@
             
             <form th:action="@{/consulta/buscar}" method="post">
                 <div class="form-group">
-                    <label class="form-label">Placa del Vehículo</label>
-                    <input type="text" name="placa" class="form-control" required placeholder="Ej: ABC-123">
+                    <label class="form-label" for="placa">Placa del Vehículo</label>
+                    <input type="text" id="placa" name="placa" class="form-control" required placeholder="Ej: ABC-123" autocapitalize="characters" autocomplete="off">
                 </div>
                 <button type="submit" class="btn">Consultar Estado</button>
             </form>
@@ -33,7 +34,7 @@
     </div>
 
     <footer>
-        <p>Taller INGECAR &copy; 2025 | Tel: 921230909</p>
+        <p>Taller INGECAR &copy; 2026 | Tel: 921230909</p>
     </footer>
 </body>
 </html>

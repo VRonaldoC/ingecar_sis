@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Nueva Orden - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/ordenes-form.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -67,8 +68,7 @@
             
             <div class="vehicle-summary">
                 <div class="vehicle-plate">
-                    <i class="fas fa-car-side"></i>
-                    [[${orden.vehiculo.placa}]]
+                    <span class="plate-chip">[[${orden.vehiculo.placa}]]</span>
                 </div>
                 <p><strong>[[${orden.vehiculo.marca}]] [[${orden.vehiculo.modelo}]]</strong> - [[${orden.vehiculo.anio}]] - [[${orden.vehiculo.color}]]</p>
                 <div class="customer-info">
@@ -83,11 +83,11 @@
                 <input type="hidden" th:field="*{cliente.idCliente}">
 
                 <div class="form-group">
-                    <label class="form-label">
+                    <label class="form-label" for="diagnostico">
                         <i class="fas fa-stethoscope"></i>
                         Diagnóstico Inicial
                     </label>
-                    <textarea th:field="*{diagnostico}" class="form-control" rows="4" 
+                    <textarea th:field="*{diagnostico}" id="diagnostico" class="form-control" rows="4" 
                               placeholder="Describa el problema o servicio requerido..."></textarea>
                 </div>
 
@@ -112,11 +112,11 @@
 
                 <div style="display:flex;gap:1rem;margin:1.5rem 0;">
                     <div class="form-group" style="flex:1;">
-                        <label class="form-label">
+                        <label class="form-label" for="usuarioRecepcion">
                             <i class="fas fa-user-tie"></i>
                             Recepcionista
                         </label>
-                        <select th:field="*{usuarioRecepcion.idUsuario}" class="form-control">
+                        <select th:field="*{usuarioRecepcion.idUsuario}" id="usuarioRecepcion" class="form-control">
                             <option value="0">-- Sin recepcionista --</option>
                             <option th:each="r : ${recepcionistas}" 
                                     th:value="${r.idUsuario}" 
@@ -125,11 +125,11 @@
                     </div>
                     
                     <div class="form-group" style="flex:1;">
-                        <label class="form-label">
+                        <label class="form-label" for="tecnicoAsignado">
                             <i class="fas fa-tools"></i>
                             Técnico Asignado
                         </label>
-                        <select th:field="*{tecnicoAsignado.idUsuario}" class="form-control">
+                        <select th:field="*{tecnicoAsignado.idUsuario}" id="tecnicoAsignado" class="form-control">
                             <option value="0">-- Sin técnico --</option>
                             <option th:each="t : ${tecnicos}" 
                                     th:value="${t.idUsuario}" 

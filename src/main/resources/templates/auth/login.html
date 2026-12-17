@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Login - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/auth.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,17 +24,17 @@
                 
                 <form th:action="@{/auth/login}" method="post" class="login-form">
                     <div class="form-group">
-                        <label class="form-label">Usuario</label>
-                        <input type="text" name="nombreUsuario" class="form-control" required>
+                        <label class="form-label" for="nombreUsuario">Usuario</label>
+                        <input type="text" id="nombreUsuario" name="nombreUsuario" class="form-control" autocomplete="username" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Contraseña</label>
-                        <input type="password" name="contraseña" class="form-control" required>
+                        <label class="form-label" for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" name="contraseña" class="form-control" autocomplete="current-password" required>
                     </div>
                     <button type="submit" class="btn-submit">Ingresar al Sistema</button>
                 </form>
                 
-                <div th:if="${error}" class="alert-error">
+                <div th:if="${error}" class="alert-error" role="alert">
                     [[${error}]]
                 </div>
                 
@@ -46,7 +47,7 @@
     </main>
 
     <footer class="footer">
-        <p>Taller INGECAR ©  2026  |  Sistema Interno de Gestión</p>
+        <p>Taller INGECAR © 2026  |  Sistema Interno de Gestión</p>
     </footer>
 </body>
 </html>

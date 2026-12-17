@@ -5,15 +5,15 @@
     --secondary: #3498db;
     --accent: #e74c3c;
     --success: #27ae60;
-    --warning: #f39c12;
+    --warning: #8a5a00;
     --danger: #e74c3c;
     --light: #ecf0f1;
     --dark: #2c3e50;
-    --gray: #95a5a6;
+    --gray: #5f6f70;
     --white: #ffffff;
     --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     --radius: 10px;
-    --transition: all 0.3s ease;
+    --transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 /* Reset y base */
@@ -67,7 +67,7 @@ nav a {
 
 nav a:hover {
     background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+
 }
 
 /* Contenido principal */
@@ -151,12 +151,7 @@ form {
     cursor: pointer;
     width: 100%;
     margin-top: 0.5rem;
-    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
-}
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
 }
 
 .btn:active {
@@ -174,7 +169,6 @@ form {
 .alert-error {
     background: linear-gradient(135deg, var(--danger) 0%, #c0392b 100%);
     color: white;
-    border-left: 4px solid rgba(255, 255, 255, 0.3);
 }
 
 .mt-2 {
@@ -380,9 +374,6 @@ footer p {
 }
 
 @media (hover: none) and (pointer: coarse) {
-    nav a:hover, .btn:hover {
-        transform: none;
-    }
     
     nav a:active {
         background: rgba(255, 255, 255, 0.2);
@@ -394,6 +385,11 @@ footer p {
 }
 
 @media (prefers-color-scheme: dark) {
+    :root {
+        --gray: #9fb0b1;
+        --warning: #f0b849;
+    }
+
     body {
         background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     }
@@ -472,5 +468,38 @@ footer p {
     
     .card {
         padding: 2.5rem;
+    }
+}
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--secondary, #3498db);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 992px) {
+    .header-container {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.35rem;
+    }
+
+    .nav-link {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.9rem;
     }
 }

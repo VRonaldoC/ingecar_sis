@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Reportes - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/reportes.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -95,12 +96,12 @@
                     </h3>
                     <form action="/reportes/servicios" method="get" class="filter-form">
                         <div class="form-group">
-                            <label class="form-label">Fecha Inicio</label>
-                            <input type="date" name="fechaInicio" class="form-control" required>
+                            <label class="form-label" for="fechaInicio">Fecha Inicio</label>
+                            <input type="date" id="fechaInicio" name="fechaInicio" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Fecha Fin</label>
-                            <input type="date" name="fechaFin" class="form-control" required>
+                            <label class="form-label" for="fechaFin">Fecha Fin</label>
+                            <input type="date" id="fechaFin" name="fechaFin" class="form-control" required>
                         </div>
                         <div class="form-group btn-group">
                             <button type="submit" class="btn btn-primary">
@@ -161,7 +162,7 @@
 
     <footer class="dashboard-footer-main">
         <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2025</p>
+            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
             <div class="footer-links">
                 <span><i class="fas fa-phone"></i> 921230909</span>
                 <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>

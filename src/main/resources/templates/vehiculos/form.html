@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title th:text="${vehiculo.idVehiculo} ? 'Editar Vehículo' : 'Nuevo Vehículo'">Vehículo - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/vehiculo-form.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -74,7 +75,7 @@
                     </div>
                 </div>
                 
-                <form th:action="@{/vehiculos/guardar}" method="post" th:object="${vehiculo}" id="vehicleForm" autocomplete="off">
+                <form th:action="@{/vehiculos/guardar}" method="post" th:object="${vehiculo}" id="vehicleForm">
                     <input type="hidden" th:field="*{idVehiculo}">
                     <input type="hidden" th:field="*{cliente.idCliente}">
                     
@@ -85,7 +86,7 @@
                         </h3>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="placaInput">
                                     <i class="fas fa-car"></i>
                                     Placa *
                                 </label>
@@ -94,20 +95,20 @@
                             </div>
                             
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="marca">
                                     <i class="fas fa-industry"></i>
                                     Marca *
                                 </label>
-                                <input type="text" th:field="*{marca}" class="form-control" required 
+                                <input type="text" th:field="*{marca}" id="marca" class="form-control" required 
                                        placeholder="Ej: Toyota, Hyundai, etc." autocomplete="off" autocorrect="off" spellcheck="false">
                             </div>
                             
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="modelo">
                                     <i class="fas fa-car-side"></i>
                                     Modelo *
                                 </label>
-                                <input type="text" th:field="*{modelo}" class="form-control" required 
+                                <input type="text" th:field="*{modelo}" id="modelo" class="form-control" required 
                                        placeholder="Ej: Corolla, Tucson, etc." autocomplete="off" autocorrect="off" spellcheck="false">
                             </div>
                         </div>
@@ -120,32 +121,50 @@
                         </h3>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="anio">
                                     <i class="fas fa-calendar-alt"></i>
                                     Año
                                 </label>
-                                <input type="number" th:field="*{anio}" class="form-control" 
+                                <input type="number" th:field="*{anio}" id="anio" class="form-control" 
                                        placeholder="Ej: 2020" autocomplete="off">
                             </div>
                             
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="colorInput">
                                     <i class="fas fa-palette"></i>
                                     Color
                                 </label>
                                 <div class="color-input-group">
-                                    <input type="text" th:field="*{color}" class="form-control" 
+                                    <input type="text" th:field="*{color}" class="form-control" list="coloresComunes"
                                            placeholder="Ej: Rojo, Azul, etc." id="colorInput" autocomplete="off" autocorrect="off" spellcheck="false">
-                                    <div class="color-preview" id="colorPreview" title="Haz clic para seleccionar color"></div>
+                                    <div class="color-preview" id="colorPreview" aria-hidden="true"></div>
+                                    <datalist id="coloresComunes">
+                                        <option value="Rojo"></option>
+                                        <option value="Azul"></option>
+                                        <option value="Verde"></option>
+                                        <option value="Amarillo"></option>
+                                        <option value="Negro"></option>
+                                        <option value="Blanco"></option>
+                                        <option value="Gris"></option>
+                                        <option value="Plateado"></option>
+                                        <option value="Dorado"></option>
+                                        <option value="Naranja"></option>
+                                        <option value="Morado"></option>
+                                        <option value="Rosa"></option>
+                                        <option value="Marrón"></option>
+                                        <option value="Beige"></option>
+                                        <option value="Celeste"></option>
+                                        <option value="Turquesa"></option>
+                                    </datalist>
                                 </div>
                             </div>
                             
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="kilometraje">
                                     <i class="fas fa-tachometer-alt"></i>
                                     Kilometraje (km)
                                 </label>
-                                <input type="number" th:field="*{kilometraje}" class="form-control" 
+                                <input type="number" th:field="*{kilometraje}" id="kilometraje" class="form-control" 
                                        placeholder="Ej: 45000" autocomplete="off">
                             </div>
                         </div>
@@ -168,7 +187,7 @@
 
     <footer class="dashboard-footer-main">
         <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2025</p>
+            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
             <div class="footer-links">
                 <span><i class="fas fa-phone"></i> 921230909</span>
                 <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>
@@ -214,11 +233,6 @@
                     }
                 });
             }
-            document.querySelectorAll('input').forEach(input => {
-                input.setAttribute('autocomplete', 'off');
-                input.setAttribute('autocorrect', 'off');
-                input.setAttribute('spellcheck', 'false');
-            });
             const colorInput = document.getElementById('colorInput');
             const colorPreview = document.getElementById('colorPreview');
             
@@ -276,45 +290,6 @@
                     return colors[cleanName];
                 }
                 
-                colorPreview.addEventListener('click', function() {
-                    const colors = [
-                        {name: 'Rojo', value: 'Rojo'},
-                        {name: 'Azul', value: 'Azul'},
-                        {name: 'Verde', value: 'Verde'},
-                        {name: 'Amarillo', value: 'Amarillo'},
-                        {name: 'Negro', value: 'Negro'},
-                        {name: 'Blanco', value: 'Blanco'},
-                        {name: 'Gris', value: 'Gris'},
-                        {name: 'Plateado', value: 'Plateado'},
-                        {name: 'Dorado', value: 'Dorado'},
-                        {name: 'Naranja', value: 'Naranja'},
-                        {name: 'Morado', value: 'Morado'},
-                        {name: 'Rosa', value: 'Rosa'},
-                        {name: 'Marrón', value: 'Marrón'},
-                        {name: 'Beige', value: 'Beige'},
-                        {name: 'Celeste', value: 'Celeste'},
-                        {name: 'Turquesa', value: 'Turquesa'}
-                    ];
-                    
-                    let colorList = 'Colores comunes:\n\n';
-                    colors.forEach((color, index) => {
-                        colorList += `${index + 1}. ${color.name}\n`;
-                    });
-                    colorList += '\nO ingresa un color personalizado:';
-                    
-                    const userColor = prompt(`${colorList}`);
-                    
-                    if (userColor !== null && userColor.trim() !== '') {
-                        const num = parseInt(userColor);
-                        if (num >= 1 && num <= 16) {
-                            colorInput.value = colors[num - 1].value;
-                        } else {
-                            colorInput.value = userColor;
-                        }
-                        updateColorPreview(colorInput.value);
-                        colorInput.focus();
-                    }
-                });
             }
             
             const vehicleForm = document.getElementById('vehicleForm');
@@ -333,14 +308,6 @@
                     return true;
                 });
             }
-            document.addEventListener('DOMContentLoaded', function() {
-                document.body.setAttribute('autocomplete', 'off');
-                const form = document.getElementById('vehicleForm');
-                if (form) {
-                    form.setAttribute('autocomplete', 'off');
-                    form.setAttribute('novalidate', 'novalidate');
-                }
-            });
         });
     </script>
 </body>

@@ -65,8 +65,7 @@ body {
 }
 
 .login-card, .info-card {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
+    background: #ffffff;
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     padding: 2.5rem;
@@ -122,7 +121,7 @@ body {
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 1rem;
-    transition: all 0.3s;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .form-control:focus {
@@ -141,15 +140,15 @@ body {
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s;
-    box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
     margin-top: auto;
 }
 
 .btn-submit:hover {
     background: linear-gradient(135deg, #2980b9, #3498db);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+
+
 }
 
 .btn-submit:active {
@@ -190,14 +189,14 @@ body {
     border-radius: 8px;
     font-weight: 600;
     text-align: center;
-    transition: all 0.3s;
-    box-shadow: 0 4px 6px rgba(46, 204, 113, 0.3);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
 }
 
 .btn-client:hover {
     background: linear-gradient(135deg, #27ae60, #2ecc71);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(46, 204, 113, 0.4);
+
+
 }
 
 .info-card {
@@ -214,18 +213,6 @@ body {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-}
-
-.icon-clock:before {
-    content: "🕒";
-}
-
-.icon-location:before {
-    content: "📍";
-}
-
-.icon-phone:before {
-    content: "📱";
 }
 
 .schedule-info {
@@ -477,9 +464,6 @@ body {
 }
 
 @media (hover: none) and (pointer: coarse) {
-    .btn-submit:hover, .btn-client:hover {
-        transform: none;
-    }
     
     .btn-submit:active, .btn-client:active {
         transform: scale(0.98);
@@ -492,7 +476,7 @@ body {
 
 @media (prefers-color-scheme: dark) {
     .login-card, .info-card {
-        background: rgba(30, 30, 40, 0.95);
+        background: #1e1e28;
         color: #f0f0f0;
         border-color: rgba(255, 255, 255, 0.1);
     }
@@ -519,5 +503,38 @@ body {
     
     .client-section {
         background: rgba(255, 255, 255, 0.05);
+    }
+}
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--secondary, #3498db);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 992px) {
+    .header-container {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.35rem;
+    }
+
+    .nav-link {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.9rem;
     }
 }

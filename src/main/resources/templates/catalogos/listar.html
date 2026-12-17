@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Servicios - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/catalogo-list.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -66,10 +67,10 @@
             <div class="search-panel">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" placeholder="Buscar servicios por nombre o descripción...">
+                    <input type="text" id="searchInput" aria-label="Buscar servicio" placeholder="Buscar servicios por nombre o descripción...">
                 </div>
                 <div class="filter-options">
-                    <select id="statusFilter" class="filter-select">
+                    <select id="statusFilter" class="filter-select" aria-label="Filtrar por estado">
                         <option value="all">Todos los estados</option>
                         <option value="activo">Solo activos</option>
                         <option value="inactivo">Solo inactivos</option>
@@ -147,7 +148,7 @@
 
     <footer class="dashboard-footer-main">
         <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2025</p>
+            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
             <div class="footer-links">
                 <span><i class="fas fa-phone"></i> 921230909</span>
                 <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>

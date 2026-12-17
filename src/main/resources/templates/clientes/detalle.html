@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>[[${cliente.nombreCompleto}]] - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/clientes-detalle.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -192,7 +193,7 @@
                                         </div>
                                         <div class="vehicle-info">
                                             <div class="vehicle-plate">
-                                                <strong>Placa:</strong> [[${v.placa}]]
+                                                <span class="plate-chip">[[${v.placa}]]</span>
                                             </div>
                                             <div class="vehicle-model">
                                                 [[${v.marca}]] [[${v.modelo}]]
@@ -293,14 +294,15 @@
                             <tbody>
                                 <tr th:each="o : ${ordenesRecientes}">
                                     <td class="order-id">#[[${o.idOrden}]]</td>
-                                    <td class="order-vehicle">[[${o.vehiculo.placa}]]</td>
-                                    <td class="order-date">[[${o.fechaRegistro}]]</td>
-                                    <td class="order-status">
-                                        <span th:classappend="${o.estado}">
-                                            [[${o.estado}]]
-                                        </span>
+                                    <td class="order-vehicle"><span class="plate-chip">[[${o.vehiculo.placa}]]</span></td>
+                                    <td class="order-date">[[${o.fechaIngreso != null ? #temporals.format(o.fechaIngreso, 'dd/MM/yyyy') : '-'}]]</td>
+                                    <td class="order-status" th:switch="${o.estado.name()}">
+                                        <span th:case="'pendiente'" class="status-pendiente">Pendiente</span>
+                                        <span th:case="'en_proceso'" class="status-proceso">En proceso</span>
+                                        <span th:case="'completado'" class="status-completado">Completado</span>
+                                        <span th:case="'entregado'" class="status-entregado">Entregado</span>
                                     </td>
-                                    <td class="order-total">S/ [[${o.total}]]</td>
+                                    <td class="order-total">S/ [[${o.costoTotal != null ? #numbers.formatDecimal(o.costoTotal, 1, 2) : '0.00'}]]</td>
                                     <td class="order-actions">
                                         <a th:href="@{/ordenes/detalle/{id}(id=${o.idOrden})}" class="btn-sm view-btn">
                                             <i class="fas fa-eye"></i>
@@ -318,7 +320,7 @@
 
     <footer class="dashboard-footer-main">
         <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2025</p>
+            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
             <div class="footer-links">
                 <span><i class="fas fa-phone"></i> 921230909</span>
                 <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>

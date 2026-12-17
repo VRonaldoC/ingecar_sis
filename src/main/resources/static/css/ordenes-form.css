@@ -5,15 +5,15 @@
     --secondary: #3498db;
     --accent: #e74c3c;
     --success: #27ae60;
-    --warning: #f39c12;
+    --warning: #8a5a00;
     --danger: #e74c3c;
     --light: #ecf0f1;
     --dark: #2c3e50;
-    --gray: #95a5a6;
+    --gray: #5f6f70;
     --white: #ffffff;
     --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     --radius: 10px;
-    --transition: all 0.3s ease;
+    --transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 /* Reset y configuración base */
@@ -95,7 +95,7 @@ body {
 
 .nav-link:hover {
     background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
+
 }
 
 .nav-link.active {
@@ -168,7 +168,7 @@ body {
 }
 
 .btn-back:hover {
-    transform: translateY(-2px);
+
     box-shadow: var(--shadow);
 }
 
@@ -206,7 +206,6 @@ body {
     border-radius: var(--radius);
     padding: 1.5rem;
     margin-bottom: 2rem;
-    border-left: 4px solid var(--secondary);
 }
 
 .vehicle-plate {
@@ -300,7 +299,7 @@ body {
 
 .service-item:hover {
     border-color: var(--secondary);
-    transform: translateY(-2px);
+
     box-shadow: var(--shadow);
 }
 
@@ -376,7 +375,7 @@ select.form-control {
 
 .btn-save:hover {
     background: #219653;
-    transform: translateY(-2px);
+
     box-shadow: var(--shadow);
 }
 
@@ -387,7 +386,7 @@ select.form-control {
 
 .btn-cancel:hover {
     background: #d5dbdb;
-    transform: translateY(-2px);
+
 }
 
 /* Footer principal */
@@ -434,9 +433,6 @@ select.form-control {
 }
 
 @media screen and (max-width: 992px) {
-    .main-nav {
-        display: none;
-    }
     
     .dashboard-main {
         padding: 1.5rem;
@@ -690,10 +686,6 @@ select.form-control {
 }
 
 @media (hover: none) and (pointer: coarse) {
-    .nav-link:hover, .btn-back:hover, .btn-save:hover, 
-    .btn-cancel:hover, .service-item:hover {
-        transform: none;
-    }
     
     .nav-link:active {
         background: rgba(255, 255, 255, 0.1);
@@ -710,6 +702,11 @@ select.form-control {
 }
 
 @media (prefers-color-scheme: dark) {
+    :root {
+        --gray: #9fb0b1;
+        --warning: #f0b849;
+    }
+
     body {
         background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     }
@@ -818,5 +815,65 @@ select.form-control {
     
     .btn-save, .btn-cancel {
         flex: 1;
+    }
+}
+.plate-chip {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    background: #ffffff;
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: 4px;
+    font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-weight: 700;
+    font-size: 0.85em;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.plate-chip::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 0.85em;
+    margin-right: 0.45rem;
+    vertical-align: -0.08em;
+    background: #1c3f94;
+    border-radius: 1px;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--secondary, #3498db);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 992px) {
+    .header-container {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.35rem;
+    }
+
+    .nav-link {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.9rem;
     }
 }

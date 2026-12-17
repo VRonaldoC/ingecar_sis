@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>Factura de Servicio - INGECAR</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" th:href="@{/css/consulta-resultado.css}">
@@ -52,11 +53,14 @@
                             </div>
                         </div>
                         <div class="invoice-status">
-                            <span th:classappend="${orden?.estado} == 'EN_PROCESO' ? 'status-proceso' : 
-                                                  (${orden?.estado} == 'COMPLETADO' ? 'status-completado' : 
-                                                  (${orden?.estado} == 'PENDIENTE' ? 'status-pendiente' : 
-                                                  (${orden?.estado} == 'ENTREGADO' ? 'status-entregado' : 'status-default')))">
-                                [[${orden?.estado}]]
+                            <span th:if="${orden?.estado != null}"
+                                  th:classappend="${'status-' + #strings.replace(#strings.toLowerCase(orden.estado.name()), 'en_proceso', 'proceso')}">
+                                <span th:switch="${orden.estado.name()}">
+                                    <span th:case="'pendiente'">PENDIENTE</span>
+                                    <span th:case="'en_proceso'">EN PROCESO</span>
+                                    <span th:case="'completado'">COMPLETADO</span>
+                                    <span th:case="'entregado'">ENTREGADO</span>
+                                </span>
                             </span>
                         </div>
                         <div class="invoice-dates">
@@ -195,7 +199,7 @@
                                     <td colspan="5" style="text-align: right;"><strong>Total Servicios:</strong></td>
                                     <td>
                                         <strong>
-                                            S/ [[${orden.costoTotal}]]
+                                            S/ [[${orden.costoTotal != null ? #numbers.formatDecimal(orden.costoTotal, 1, 2) : '0.00'}]]
                                         </strong>
                                     </td>
                                 </tr>
@@ -254,7 +258,7 @@
                     </div>
                 </div>
                 <div class="action-buttons">
-                    <button onclick="window.print()" class="btn btn-primary print-btn">
+                    <button type="button" onclick="window.print()" class="btn btn-primary print-btn">
                         <i class="fas fa-print"></i> Imprimir Factura
                     </button>
                     <a href="/consulta/estado" class="btn btn-secondary">
@@ -284,7 +288,7 @@
     </div>
     <footer class="consulta-footer">
         <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2025</p>
+            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
             <div class="footer-links">
                 <span><i class="fas fa-phone"></i> 921230909</span>
                 <span><i class="fas fa-envelope"></i> ingecar@gmail.com</span>
@@ -294,10 +298,6 @@
     </footer>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            document.querySelector('.print-btn')?.addEventListener('click', function() {
-                window.print();
-            });
-            
             const style = document.createElement('style');
             style.innerHTML = `
                 @media print {

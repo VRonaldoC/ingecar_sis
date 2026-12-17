@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title th:text="${cliente.idCliente} ? 'Editar Cliente' : 'Nuevo Cliente'">Cliente - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/clientes-form.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -75,20 +76,25 @@
                         <h3><i class="fas fa-id-card"></i> Información Personal</h3>
                         <p>Complete los datos del cliente. Los campos marcados con <span class="required">*</span> son obligatorios.</p>
                     </div>
+
+                    <div th:if="${error}" class="form-alert" role="alert">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span th:text="${error}">Error</span>
+                    </div>
                     
                     <form th:action="@{/clientes/guardar}" method="post" th:object="${cliente}" class="client-form">
                         <input type="hidden" th:field="*{idCliente}">
                         
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="dni">
                                     <i class="fas fa-id-badge"></i>
                                     DNI
                                     <span class="required">*</span>
                                 </label>
                                 <div class="input-with-icon">
                                     <i class="fas fa-address-card"></i>
-                                    <input type="text" th:field="*{dni}" class="form-control" required 
+                                    <input type="text" th:field="*{dni}" id="dni" class="form-control" required 
                                            placeholder="Ingrese DNI del cliente" 
                                            pattern="[0-9]{8}"
                                            title="El DNI debe tener 8 dígitos">
@@ -97,27 +103,27 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="nombreCompleto">
                                     <i class="fas fa-user"></i>
                                     Nombre Completo
                                     <span class="required">*</span>
                                 </label>
                                 <div class="input-with-icon">
                                     <i class="fas fa-signature"></i>
-                                    <input type="text" th:field="*{nombreCompleto}" class="form-control" required 
+                                    <input type="text" th:field="*{nombreCompleto}" id="nombreCompleto" class="form-control" required 
                                            placeholder="Nombres y apellidos completos">
                                 </div>
                                 <div class="form-hint">Ingrese nombres y apellidos completos</div>
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="telefono">
                                     <i class="fas fa-phone"></i>
                                     Teléfono
                                 </label>
                                 <div class="input-with-icon">
                                     <i class="fas fa-mobile-alt"></i>
-                                    <input type="tel" th:field="*{telefono}" class="form-control" 
+                                    <input type="tel" th:field="*{telefono}" id="telefono" class="form-control" 
                                            placeholder="Ej: 921230909"
                                            pattern="[0-9]{9}"
                                            title="Número de 9 dígitos">
@@ -126,33 +132,33 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="email">
                                     <i class="fas fa-envelope"></i>
                                     Email
                                 </label>
                                 <div class="input-with-icon">
                                     <i class="fas fa-at"></i>
-                                    <input type="email" th:field="*{email}" class="form-control" 
+                                    <input type="email" th:field="*{email}" id="email" class="form-control" 
                                            placeholder="correo@ejemplo.com">
                                 </div>
                                 <div class="form-hint">Correo electrónico válido</div>
                             </div>
 
                             <div class="form-group full-width">
-                                <label class="form-label">
+                                <label class="form-label" for="direccion">
                                     <i class="fas fa-map-marker-alt"></i>
                                     Dirección
                                 </label>
                                 <div class="input-with-icon">
                                     <i class="fas fa-home"></i>
-                                    <input type="text" th:field="*{direccion}" class="form-control" 
+                                    <input type="text" th:field="*{direccion}" id="direccion" class="form-control" 
                                            placeholder="Dirección completa">
                                 </div>
                                 <div class="form-hint">Dirección completa del cliente</div>
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label">
+                                <label class="form-label" for="estado">
                                     <i class="fas fa-toggle-on"></i>
                                     Estado
                                 </label>
@@ -201,7 +207,7 @@
 
     <footer class="dashboard-footer-main">
         <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2025</p>
+            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
             <div class="footer-links">
                 <span><i class="fas fa-phone"></i> 921230909</span>
                 <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>
