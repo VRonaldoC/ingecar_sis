@@ -9,41 +9,44 @@
 :root {
     color-scheme: light dark;
 
-    --md-sys-color-primary: #006B5E;
-    --md-sys-color-on-primary: #FFFFFF;
-    --md-sys-color-primary-container: #7DF6E2;
-    --md-sys-color-on-primary-container: #00201B;
+    --md-sys-color-source: #1565C0;
 
-    --md-sys-color-secondary: #3E665E;
+    --md-sys-color-primary: #1565C0;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #DAE2FF;
+    --md-sys-color-on-primary-container: #001B3D;
+
+    --md-sys-color-secondary: #565E78;
     --md-sys-color-on-secondary: #FFFFFF;
-    --md-sys-color-secondary-container: #C0EBE2;
-    --md-sys-color-on-secondary-container: #00201B;
+    --md-sys-color-secondary-container: #DAE2FF;
+    --md-sys-color-on-secondary-container: #111B30;
 
     --md-sys-color-error: #B3261E;
     --md-sys-color-on-error: #FFFFFF;
     --md-sys-color-error-container: #F9DEDC;
     --md-sys-color-on-error-container: #410E0B;
 
-    --md-sys-color-surface: #F1FCF9;
-    --md-sys-color-on-surface: #151D1B;
-    --md-sys-color-surface-variant: #D2E7E2;
-    --md-sys-color-on-surface-variant: #384A46;
-    --md-sys-color-outline: #687B77;
-    --md-sys-color-outline-variant: #B6CBC6;
-    --md-sys-color-inverse-surface: #2A3230;
-    --md-sys-color-inverse-on-surface: #E8F3F0;
+    --md-sys-color-surface: #FFFFFF;
+    --md-sys-color-on-surface: #1A1C1E;
+    --md-sys-color-surface-variant: #DFE2F1;
+    --md-sys-color-on-surface-variant: #434653;
+    --md-sys-color-outline: #737784;
+    --md-sys-color-outline-variant: #C3C6D5;
+    --md-sys-color-inverse-surface: #2F3036;
+    --md-sys-color-inverse-on-surface: #EFF0F8;
 
     --md-sys-color-surface-container-lowest: #FFFFFF;
-    --md-sys-color-surface-container-low: #EBF6F3;
-    --md-sys-color-surface-container: #E5F0EE;
-    --md-sys-color-surface-container-high: #E0EAE8;
-    --md-sys-color-surface-container-highest: #DAE5E2;
+    --md-sys-color-surface-container-low: #F7F9FA;
+    --md-sys-color-surface-container: #F1F4F6;
+    --md-sys-color-surface-container-high: #EBEFF2;
+    --md-sys-color-surface-container-highest: #E5EAED;
 
-    /* Extensiones documentadas: M3 no define roles de éxito ni de aviso. */
+    /* Extensiones documentadas: M3 no define roles de éxito ni de aviso.
+       Ámbar = Pendiente, verde = solo Completado, rojo = error. */
     --md-ext-success: #1B6E3C;
     --md-ext-success-container: #D3F0DC;
     --md-ext-on-success-container: #00210E;
-    --md-ext-warning: #7A5900;
+    --md-ext-warning: #8A5A00;
     --md-ext-warning-container: #FFE7B3;
     --md-ext-on-warning-container: #3D2A00;
 
@@ -77,35 +80,35 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --md-sys-color-primary: #2DDEC5;
-        --md-sys-color-on-primary: #003730;
-        --md-sys-color-primary-container: #005046;
-        --md-sys-color-on-primary-container: #58FBE1;
+        --md-sys-color-primary: #90CAF9;
+        --md-sys-color-on-primary: #003258;
+        --md-sys-color-primary-container: #00468B;
+        --md-sys-color-on-primary-container: #DAE2FF;
 
-        --md-sys-color-secondary: #A4CFC6;
-        --md-sys-color-on-secondary: #0A2F29;
-        --md-sys-color-secondary-container: #264D46;
-        --md-sys-color-on-secondary-container: #C0EBE2;
+        --md-sys-color-secondary: #BEC6E3;
+        --md-sys-color-on-secondary: #282F49;
+        --md-sys-color-secondary-container: #3E465F;
+        --md-sys-color-on-secondary-container: #DAE2FF;
 
         --md-sys-color-error: #F2B8B5;
         --md-sys-color-on-error: #601410;
         --md-sys-color-error-container: #8C1D18;
         --md-sys-color-on-error-container: #F2B8B5;
 
-        --md-sys-color-surface: #0B1513;
-        --md-sys-color-on-surface: #DAE5E2;
-        --md-sys-color-surface-variant: #384A46;
-        --md-sys-color-on-surface-variant: #B6CBC6;
-        --md-sys-color-outline: #819590;
-        --md-sys-color-outline-variant: #384A46;
-        --md-sys-color-inverse-surface: #DAE5E2;
-        --md-sys-color-inverse-on-surface: #2A3230;
+        --md-sys-color-surface: #121212;
+        --md-sys-color-on-surface: #E3E2E6;
+        --md-sys-color-surface-variant: #434653;
+        --md-sys-color-on-surface-variant: #C3C6D5;
+        --md-sys-color-outline: #8D909E;
+        --md-sys-color-outline-variant: #434653;
+        --md-sys-color-inverse-surface: #E1E2EA;
+        --md-sys-color-inverse-on-surface: #2F3036;
 
-        --md-sys-color-surface-container-lowest: #04100E;
-        --md-sys-color-surface-container-low: #151D1B;
-        --md-sys-color-surface-container: #19211F;
-        --md-sys-color-surface-container-high: #232C2A;
-        --md-sys-color-surface-container-highest: #2E3635;
+        --md-sys-color-surface-container-lowest: #0D0D0D;
+        --md-sys-color-surface-container-low: #171717;
+        --md-sys-color-surface-container: #1E1E1E;
+        --md-sys-color-surface-container-high: #242424;
+        --md-sys-color-surface-container-highest: #2A2A2A;
 
         --md-ext-success: #7BDBA2;
         --md-ext-success-container: #0B3B21;
@@ -1092,9 +1095,10 @@ img {
     color: var(--md-sys-color-on-error-container);
 }
 
+/* Confirmación del sistema, no un estado de la orden: acento, no verde. */
 .alert--success {
-    background: var(--md-ext-success-container);
-    color: var(--md-ext-on-success-container);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
 }
 
 .alert--info {
@@ -1183,7 +1187,7 @@ img {
 
 .info-value--strong {
     font-weight: 700;
-    color: var(--md-ext-success);
+    color: var(--md-sys-color-on-surface);
 }
 
 .diagnosis {
@@ -1778,11 +1782,16 @@ img {
 }
 
 .status-completado,
-.badge-completed,
-.status-active,
-.badge-active {
+.badge-completed {
     background: var(--md-ext-success-container);
     color: var(--md-ext-on-success-container);
+}
+
+/* "Activo" es un estado del registro, no un éxito: usa el acento, no el verde. */
+.status-active,
+.badge-active {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
 }
 
 .status-entregado,
