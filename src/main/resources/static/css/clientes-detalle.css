@@ -840,8 +840,6 @@ body {
     display: inline-block;
     min-width: 100px;
     text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
 }
 
 .order-status .status-pendiente {
@@ -1447,9 +1445,7 @@ body {
     font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
     font-weight: 700;
     font-size: 0.85em;
-    letter-spacing: 0.08em;
     line-height: 1.5;
-    text-transform: uppercase;
     white-space: nowrap;
 }
 
@@ -1460,7 +1456,7 @@ body {
     height: 0.85em;
     margin-right: 0.45rem;
     vertical-align: -0.08em;
-    background: #1c3f94;
+    background: var(--ink, #0a0a0a);
     border-radius: 1px;
 }
 

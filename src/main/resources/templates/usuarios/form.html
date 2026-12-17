@@ -5,6 +5,7 @@
     <title th:text="${usuario.idUsuario} ? 'Editar Usuario' : 'Nuevo Usuario'">Usuario - INGECAR</title>
     <link rel="stylesheet" th:href="@{/css/usuarios-form.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/monochrome.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
@@ -180,13 +181,11 @@
                         <div class="status-indicators">
                             <label class="status-indicator" th:classappend="${usuario.estado == 'activo'} ? 'selected' : ''">
                                 <input type="radio" th:field="*{estado}" value="activo" hidden>
-                                <span class="status-dot active"></span>
                                 <span>Activo</span>
                             </label>
                             
                             <label class="status-indicator inactive" th:classappend="${usuario.estado == 'inactivo'} ? 'selected' : ''">
                                 <input type="radio" th:field="*{estado}" value="inactivo" hidden>
-                                <span class="status-dot inactive"></span>
                                 <span>Inactivo</span>
                             </label>
                         </div>

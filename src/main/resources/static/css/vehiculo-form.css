@@ -261,8 +261,6 @@ body {
 .plate-input {
     font-size: 1.2rem;
     font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
 }
 
 .color-input-group {

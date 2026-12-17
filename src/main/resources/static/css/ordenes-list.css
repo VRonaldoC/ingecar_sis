@@ -497,36 +497,7 @@ body {
 }
 
 .nav-link i::after,
-.btn-action::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 5px;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.5);
-    opacity: 0;
-    border-radius: 100%;
-    transform: scale(1, 1) translate(-50%);
-    transform-origin: 50% 50%;
-}
-
 .nav-link:hover i::after,
-.btn-action:hover::after {
-    animation: ripple 1s ease-out;
-}
-
-@keyframes ripple {
-    0% {
-        transform: scale(0, 0);
-        opacity: 0.5;
-    }
-    100% {
-        transform: scale(20, 20);
-        opacity: 0;
-    }
-}
-
 @media screen and (max-width: 1200px) {
     .header-container, .container, .footer-container {
         padding: 0 1.5rem;
@@ -928,9 +899,7 @@ body {
     font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
     font-weight: 700;
     font-size: 0.85em;
-    letter-spacing: 0.08em;
     line-height: 1.5;
-    text-transform: uppercase;
     white-space: nowrap;
 }
 
@@ -941,7 +910,7 @@ body {
     height: 0.85em;
     margin-right: 0.45rem;
     vertical-align: -0.08em;
-    background: #1c3f94;
+    background: var(--ink, #0a0a0a);
     border-radius: 1px;
 }
 

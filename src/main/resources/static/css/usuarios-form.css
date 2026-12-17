@@ -340,20 +340,6 @@ select.form-control {
     background: rgba(231, 76, 60, 0.1);
 }
 
-.status-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-}
-
-.status-dot.active {
-    background: var(--success);
-}
-
-.status-dot.inactive {
-    background: var(--danger);
-}
-
 /* Button Group */
 .button-group {
     display: flex;
