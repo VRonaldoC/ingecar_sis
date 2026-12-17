@@ -2,160 +2,167 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Servicios - INGECAR</title>
-    <link rel="stylesheet" th:href="@{/css/catalogo-list.css}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" th:href="@{/css/monochrome.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Servicios - INGECAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
 </head>
 <body>
-    <header class="dashboard-header">
-        <div class="header-container">
-            <div class="logo-section">
-                <div class="logo-icon">
-                    <i class="fas fa-car-alt"></i>
-                </div>
-                <h1>Taller Automotriz INGECAR</h1>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+    <div class="app">
+        <aside class="drawer" aria-label="Navegación principal">
+            <div class="drawer__brand">
+                <span class="brand-mark material-symbols-outlined" aria-hidden="true">directions_car</span>
+                <span class="brand-text">
+                    <strong>INGECAR</strong>
+                    <small>Taller automotriz</small>
+                </span>
+                <label class="drawer__close icon-btn" for="nav-toggle" aria-label="Cerrar menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </label>
             </div>
-            <nav class="main-nav">
-                <a href="/" class="nav-link">
-                    <i class="fas fa-home"></i>
-                    <span>Inicio</span>
+            <nav class="drawer__nav">
+                <a href="/" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
+                    <span class="nav-item__label">Inicio</span>
                 </a>
-                <a href="/clientes" class="nav-link">
-                    <i class="fas fa-users"></i>
-                    <span>Clientes</span>
+                <a href="/clientes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">group</span>
+                    <span class="nav-item__label">Clientes</span>
                 </a>
-                <a href="/ordenes" class="nav-link">
-                    <i class="fas fa-clipboard-list"></i>
-                    <span>Órdenes</span>
+                <a href="/ordenes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                    <span class="nav-item__label">Órdenes</span>
                 </a>
-                <a href="/catalogos" class="nav-link active">
-                    <i class="fas fa-tools"></i>
-                    <span>Servicios</span>
+                <a href="/catalogos" class="nav-item is-active">
+                    <span class="material-symbols-outlined" aria-hidden="true">handyman</span>
+                    <span class="nav-item__label">Servicios</span>
                 </a>
-                <a href="/reportes" class="nav-link">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>Reportes</span>
+                <a href="/reportes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
+                    <span class="nav-item__label">Reportes</span>
                 </a>
-                <a href="/usuarios" class="nav-link">
-                    <i class="fas fa-user-cog"></i>
-                    <span>Usuarios</span>
-                </a>
-                <a href="/auth/logout" class="nav-link logout">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Salir</span>
+                <a href="/usuarios" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+                    <span class="nav-item__label">Usuarios</span>
                 </a>
             </nav>
-        </div>
-    </header>
-
-    <main class="dashboard-main">
-        <div class="container">
-            <div class="page-header">
-                <div class="page-title">
-                    <i class="fas fa-tools"></i>
-                    <h2>Catálogo de Servicios</h2>
-                </div>
-                <div class="page-actions">
-                    <a href="/catalogos/nuevo" class="btn-new">
-                        <i class="fas fa-plus-circle"></i>
-                        Nuevo Servicio
-                    </a>
-                </div>
+            <div class="drawer__footer">
+                <a href="/auth/logout" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                    <span class="nav-item__label">Salir</span>
+                </a>
+                <p class="drawer__caption">Quenaya, Puno · 921230909</p>
             </div>
-            <!-- Panel de búsqueda y filtros -->
-            <div class="search-panel">
-                <div class="search-box">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" aria-label="Buscar servicio" placeholder="Buscar servicios por nombre o descripción...">
+        </aside>
+
+        <div class="content-area">
+            <header class="app-bar">
+                <label class="icon-btn" for="nav-toggle" aria-label="Abrir menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </label>
+                <span class="app-bar__title">INGECAR</span>
+            </header>
+
+            <main class="content">
+                <div class="page-head">
+                    <div class="page-head__title">
+                        <h1>Catálogo de Servicios</h1>
+                        <p class="page-head__sub">Precio referencial y tiempo estimado de cada servicio</p>
+                    </div>
+                    <div class="page-head__actions">
+                        <a href="/catalogos/nuevo" class="btn btn--filled">
+                            <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                            Nuevo Servicio
+                        </a>
+                    </div>
                 </div>
-                <div class="filter-options">
-                    <select id="statusFilter" class="filter-select" aria-label="Filtrar por estado">
+
+                <div class="toolbar">
+                    <div class="search">
+                        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                        <input type="text" id="searchInput" aria-label="Buscar servicio" placeholder="Buscar servicios por nombre o descripción...">
+                    </div>
+                    <div class="toolbar__spacer"></div>
+                    <select id="statusFilter" class="select" aria-label="Filtrar por estado">
                         <option value="all">Todos los estados</option>
                         <option value="activo">Solo activos</option>
                         <option value="inactivo">Solo inactivos</option>
                     </select>
                 </div>
-            </div>
 
-            <!-- Tabla de servicios -->
-            <div class="table-container">
-                <div class="table-responsive">
-                    <table class="services-table">
-                        <thead>
-                            <tr>
-                                <th><i class="fas fa-hashtag"></i> ID</th>
-                                <th><i class="fas fa-tag"></i> Nombre</th>
-                                <th><i class="fas fa-align-left"></i> Descripción</th>
-                                <th><i class="fas fa-money-bill-wave"></i> Precio</th>
-                                <th><i class="fas fa-clock"></i> Tiempo</th>
-                                <th><i class="fas fa-toggle-on"></i> Estado</th>
-                                <th><i class="fas fa-cogs"></i> Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr th:each="s : ${servicios}" class="service-row">
-                                <td class="service-id">#[[${s.idServicio}]]</td>
-                                <td class="service-name">[[${s.nombreServicio}]]</td>
-                                <td class="service-desc">[[${s.descripcion}]]</td>
-                                <td class="service-price">
-                                    <span class="price-tag">S/ [[${s.precioReferencial}]]</span>
-                                </td>
-                                <td class="service-time">
-                                    <span class="time-badge">
-                                        <i class="fas fa-clock"></i>
-                                        [[${s.tiempoEstimadoHoras}]] h
-                                    </span>
-                                </td>
-                                <td class="service-status">
-                                    <span th:class="${#strings.toLowerCase(s.estado) == 'activo'} ? 'status-active' : 'status-inactive'">
-                                        <i class="fas fa-check-circle" th:if="${#strings.toLowerCase(s.estado) == 'activo'}"></i>
-                                        <i class="fas fa-times-circle" th:unless="${#strings.toLowerCase(s.estado) == 'activo'}"></i>
-                                        [[${s.estado}]]
-                                    </span>
-                                </td>
-                                <td class="service-actions">
-                                    <a th:href="@{/catalogos/editar/{id}(id=${s.idServicio})}" class="btn-action edit-btn">
-                                        <i class="fas fa-edit"></i>
-                                        Editar
-                                    </a>
-                                    <a th:href="@{/catalogos/eliminar/{id}(id=${s.idServicio})}" class="btn-action delete-btn" 
-                                    onclick="return confirm('¿Está seguro de eliminar este servicio?');">
-                                        <i class="fas fa-trash-alt"></i>
-                                        Eliminar
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr th:if="${servicios.empty}" class="no-data-row">
-                                <td colspan="7">
-                                    <div class="empty-state">
-                                        <i class="fas fa-tools"></i>
-                                        <h3>No hay servicios registrados</h3>
-                                        <p>Comience agregando un nuevo servicio al catálogo</p>
-                                        <a href="/catalogos/nuevo" class="btn-empty">
-                                            <i class="fas fa-plus"></i>
-                                            Agregar Primer Servicio
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="table-card">
+                    <div class="table-wrap">
+                        <table class="services-table data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Descripción</th>
+                                    <th class="num">Precio</th>
+                                    <th>Tiempo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="s : ${servicios}" class="service-row">
+                                    <td class="service-id">#[[${s.idServicio}]]</td>
+                                    <td class="service-name">[[${s.nombreServicio}]]</td>
+                                    <td class="service-desc text-muted">[[${s.descripcion}]]</td>
+                                    <td class="num">
+                                        <span class="money">S/ [[${s.precioReferencial}]]</span>
+                                    </td>
+                                    <td class="service-time">
+                                        <span class="chip chip--neutral">
+                                            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                                            [[${s.tiempoEstimadoHoras}]] h
+                                        </span>
+                                    </td>
+                                    <td class="service-status">
+                                        <span th:class="${#strings.toLowerCase(s.estado) == 'activo'} ? 'status-active' : 'status-inactive'">
+                                            <span class="material-symbols-outlined" th:if="${#strings.toLowerCase(s.estado) == 'activo'}" aria-hidden="true">check_circle</span>
+                                            <span class="material-symbols-outlined" th:unless="${#strings.toLowerCase(s.estado) == 'activo'}" aria-hidden="true">cancel</span>
+                                            [[${s.estado}]]
+                                        </span>
+                                    </td>
+                                    <td class="service-actions">
+                                        <div class="row-actions">
+                                            <a th:href="@{/catalogos/editar/{id}(id=${s.idServicio})}" class="btn btn--text btn--sm">
+                                                <span class="material-symbols-outlined icon--sm" aria-hidden="true">edit</span>
+                                                Editar
+                                            </a>
+                                            <a th:href="@{/catalogos/eliminar/{id}(id=${s.idServicio})}" class="btn btn--text btn--sm btn--danger"
+                                               onclick="return confirm('¿Está seguro de eliminar este servicio?');">
+                                                <span class="material-symbols-outlined icon--sm" aria-hidden="true">delete</span>
+                                                Eliminar
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr th:if="${servicios.empty}" class="no-data-row">
+                                    <td colspan="7">
+                                        <div class="empty">
+                                            <span class="material-symbols-outlined" aria-hidden="true">handyman</span>
+                                            <h3>No hay servicios registrados</h3>
+                                            <p>Comience agregando un nuevo servicio al catálogo</p>
+                                            <a href="/catalogos/nuevo" class="btn btn--tonal">
+                                                <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                                                Agregar Primer Servicio
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
+            </main>
         </div>
-    </main>
-
-    <footer class="dashboard-footer-main">
-        <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
-            <div class="footer-links">
-                <span><i class="fas fa-phone"></i> 921230909</span>
-                <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>
-            </div>
-        </div>
-    </footer>
+    </div>
 
     <script>
         // Búsqueda y filtrado en tiempo real

@@ -2,219 +2,167 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${cliente.idCliente} ? 'Editar Cliente' : 'Nuevo Cliente'">Cliente - INGECAR</title>
-    <link rel="stylesheet" th:href="@{/css/clientes-form.css}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" th:href="@{/css/monochrome.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${cliente.idCliente} ? 'Editar Cliente' : 'Nuevo Cliente'">Cliente - INGECAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
 </head>
 <body>
-    <header class="dashboard-header">
-        <div class="header-container">
-            <div class="logo-section">
-                <div class="logo-icon">
-                    <i class="fas fa-car-alt"></i>
-                </div>
-                <h1>Taller Automotriz INGECAR</h1>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+    <div class="app">
+        <aside class="drawer" aria-label="Navegación principal">
+            <div class="drawer__brand">
+                <span class="brand-mark material-symbols-outlined" aria-hidden="true">directions_car</span>
+                <span class="brand-text">
+                    <strong>INGECAR</strong>
+                    <small>Taller automotriz</small>
+                </span>
+                <label class="drawer__close icon-btn" for="nav-toggle" aria-label="Cerrar menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </label>
             </div>
-            <nav class="main-nav">
-                <a href="/" class="nav-link">
-                    <i class="fas fa-home"></i>
-                    <span>Inicio</span>
+            <nav class="drawer__nav">
+                <a href="/" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
+                    <span class="nav-item__label">Inicio</span>
                 </a>
-                <a href="/clientes" class="nav-link active">
-                    <i class="fas fa-users"></i>
-                    <span>Clientes</span>
+                <a href="/clientes" class="nav-item is-active">
+                    <span class="material-symbols-outlined" aria-hidden="true">group</span>
+                    <span class="nav-item__label">Clientes</span>
                 </a>
-                <a href="/ordenes" class="nav-link">
-                    <i class="fas fa-clipboard-list"></i>
-                    <span>Órdenes</span>
+                <a href="/ordenes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                    <span class="nav-item__label">Órdenes</span>
                 </a>
-                <a href="/catalogos" class="nav-link">
-                    <i class="fas fa-tools"></i>
-                    <span>Servicios</span>
+                <a href="/catalogos" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">handyman</span>
+                    <span class="nav-item__label">Servicios</span>
                 </a>
-                <a href="/reportes" class="nav-link">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>Reportes</span>
+                <a href="/reportes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
+                    <span class="nav-item__label">Reportes</span>
                 </a>
-                <a href="/usuarios" class="nav-link">
-                    <i class="fas fa-user-cog"></i>
-                    <span>Usuarios</span>
-                </a>
-                <a href="/auth/logout" class="nav-link logout">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Salir</span>
+                <a href="/usuarios" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+                    <span class="nav-item__label">Usuarios</span>
                 </a>
             </nav>
-        </div>
-    </header>
+            <div class="drawer__footer">
+                <a href="/auth/logout" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                    <span class="nav-item__label">Salir</span>
+                </a>
+                <p class="drawer__caption">Quenaya, Puno · 921230909</p>
+            </div>
+        </aside>
 
-    <main class="dashboard-main">
-        <div class="container">
-            <div class="page-header">
-                <div class="page-title">
-                    <div class="title-icon">
-                        <i class="fas fa-user-plus"></i>
-                    </div>
-                    <div class="title-content">
-                        <h2 th:text="${cliente.idCliente} ? 'Editar Cliente' : 'Nuevo Cliente'"></h2>
-                        <p class="page-subtitle">
+        <div class="content-area">
+            <header class="app-bar">
+                <label class="icon-btn" for="nav-toggle" aria-label="Abrir menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </label>
+                <span class="app-bar__title">INGECAR</span>
+            </header>
+
+            <main class="content">
+                <div class="page-head">
+                    <div class="page-head__title">
+                        <h1 th:text="${cliente.idCliente} ? 'Editar Cliente' : 'Nuevo Cliente'"></h1>
+                        <p class="page-head__sub">
                             <span th:if="${cliente.idCliente}">Actualizando información del cliente</span>
                             <span th:unless="${cliente.idCliente}">Registre un nuevo cliente en el sistema</span>
                         </p>
                     </div>
+                    <div class="page-head__actions">
+                        <a href="/clientes" class="btn btn--outlined">
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                            Volver a Clientes
+                        </a>
+                    </div>
                 </div>
-                <a href="/clientes" class="btn-back">
-                    <i class="fas fa-arrow-left"></i>
-                    Volver a Clientes
-                </a>
-            </div>
 
-            <div class="form-container">
                 <div class="form-card">
-                    <div class="form-header">
-                        <h3><i class="fas fa-id-card"></i> Información Personal</h3>
-                        <p>Complete los datos del cliente. Los campos marcados con <span class="required">*</span> son obligatorios.</p>
+                    <div class="row row--between row--wrap mb-4">
+                        <h2 class="card__title">
+                            <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+                            Información Personal
+                        </h2>
+                        <p class="text-muted">Los campos marcados con <span class="required">*</span> son obligatorios.</p>
                     </div>
 
-                    <div th:if="${error}" class="form-alert" role="alert">
-                        <i class="fas fa-exclamation-circle"></i>
+                    <div th:if="${error}" class="alert alert--error" role="alert">
+                        <span class="material-symbols-outlined" aria-hidden="true">error</span>
                         <span th:text="${error}">Error</span>
                     </div>
-                    
+
                     <form th:action="@{/clientes/guardar}" method="post" th:object="${cliente}" class="client-form">
                         <input type="hidden" th:field="*{idCliente}">
-                        
+
                         <div class="form-grid">
-                            <div class="form-group">
-                                <label class="form-label" for="dni">
-                                    <i class="fas fa-id-badge"></i>
-                                    DNI
-                                    <span class="required">*</span>
-                                </label>
-                                <div class="input-with-icon">
-                                    <i class="fas fa-address-card"></i>
-                                    <input type="text" th:field="*{dni}" id="dni" class="form-control" required 
-                                           placeholder="Ingrese DNI del cliente" 
-                                           pattern="[0-9]{8}"
-                                           title="El DNI debe tener 8 dígitos">
-                                </div>
-                                <div class="form-hint">8 dígitos sin espacios ni puntos</div>
+                            <div class="field">
+                                <input type="text" th:field="*{dni}" id="dni" class="field__input" required
+                                       placeholder=" "
+                                       pattern="[0-9]{8}"
+                                       title="El DNI debe tener 8 dígitos">
+                                <label class="field__label" for="dni">DNI <span class="required">*</span></label>
+                                <span class="field__hint">8 dígitos sin espacios ni puntos</span>
                             </div>
 
-                            <div class="form-group">
-                                <label class="form-label" for="nombreCompleto">
-                                    <i class="fas fa-user"></i>
-                                    Nombre Completo
-                                    <span class="required">*</span>
-                                </label>
-                                <div class="input-with-icon">
-                                    <i class="fas fa-signature"></i>
-                                    <input type="text" th:field="*{nombreCompleto}" id="nombreCompleto" class="form-control" required 
-                                           placeholder="Nombres y apellidos completos">
-                                </div>
-                                <div class="form-hint">Ingrese nombres y apellidos completos</div>
+                            <div class="field">
+                                <input type="text" th:field="*{nombreCompleto}" id="nombreCompleto" class="field__input" required
+                                       placeholder=" ">
+                                <label class="field__label" for="nombreCompleto">Nombre Completo <span class="required">*</span></label>
+                                <span class="field__hint">Nombres y apellidos completos</span>
                             </div>
 
-                            <div class="form-group">
-                                <label class="form-label" for="telefono">
-                                    <i class="fas fa-phone"></i>
-                                    Teléfono
-                                </label>
-                                <div class="input-with-icon">
-                                    <i class="fas fa-mobile-alt"></i>
-                                    <input type="tel" th:field="*{telefono}" id="telefono" class="form-control" 
-                                           placeholder="Ej: 921230909"
-                                           pattern="[0-9]{9}"
-                                           title="Número de 9 dígitos">
-                                </div>
-                                <div class="form-hint">Número de 9 dígitos sin espacios</div>
+                            <div class="field">
+                                <input type="tel" th:field="*{telefono}" id="telefono" class="field__input"
+                                       placeholder=" "
+                                       pattern="[0-9]{9}"
+                                       title="Número de 9 dígitos">
+                                <label class="field__label" for="telefono">Teléfono</label>
+                                <span class="field__hint">Número de 9 dígitos sin espacios</span>
                             </div>
 
-                            <div class="form-group">
-                                <label class="form-label" for="email">
-                                    <i class="fas fa-envelope"></i>
-                                    Email
-                                </label>
-                                <div class="input-with-icon">
-                                    <i class="fas fa-at"></i>
-                                    <input type="email" th:field="*{email}" id="email" class="form-control" 
-                                           placeholder="correo@ejemplo.com">
-                                </div>
-                                <div class="form-hint">Correo electrónico válido</div>
+                            <div class="field">
+                                <input type="email" th:field="*{email}" id="email" class="field__input"
+                                       placeholder=" ">
+                                <label class="field__label" for="email">Email</label>
+                                <span class="field__hint">Correo electrónico válido</span>
                             </div>
 
-                            <div class="form-group full-width">
-                                <label class="form-label" for="direccion">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                    Dirección
-                                </label>
-                                <div class="input-with-icon">
-                                    <i class="fas fa-home"></i>
-                                    <input type="text" th:field="*{direccion}" id="direccion" class="form-control" 
-                                           placeholder="Dirección completa">
-                                </div>
-                                <div class="form-hint">Dirección completa del cliente</div>
+                            <div class="field field--full">
+                                <input type="text" th:field="*{direccion}" id="direccion" class="field__input"
+                                       placeholder=" ">
+                                <label class="field__label" for="direccion">Dirección</label>
+                                <span class="field__hint">Dirección completa del cliente</span>
                             </div>
 
-                            <div class="form-group">
-                                <label class="form-label" for="estado">
-                                    <i class="fas fa-toggle-on"></i>
-                                    Estado
-                                </label>
-                                <div class="select-with-icon">
-                                    <i class="fas fa-chart-line"></i>
-                                    <select th:field="*{estado}" class="form-control">
-                                        <option value="activo">Activo</option>
-                                        <option value="inactivo">Inactivo</option>
-                                    </select>
-                                </div>
-                                <div class="form-hint">Estado del cliente en el sistema</div>
+                            <div class="field field--float">
+                                <select th:field="*{estado}" id="estado" class="field__input">
+                                    <option value="activo">Activo</option>
+                                    <option value="inactivo">Inactivo</option>
+                                </select>
+                                <label class="field__label" for="estado">Estado</label>
+                                <span class="field__hint">Estado del cliente en el sistema</span>
                             </div>
                         </div>
 
                         <div class="form-actions">
-                            <button type="submit" class="btn-save">
-                                <i class="fas fa-save"></i>
+                            <a href="/clientes" class="btn btn--outlined">Cancelar</a>
+                            <button type="submit" class="btn btn--filled">
+                                <span class="material-symbols-outlined" aria-hidden="true">save</span>
                                 <span th:text="${cliente.idCliente} ? 'Actualizar Cliente' : 'Registrar Cliente'"></span>
                             </button>
-                            <a href="/clientes" class="btn-cancel">
-                                <i class="fas fa-times"></i>
-                                Cancelar
-                            </a>
                         </div>
                     </form>
                 </div>
-
-                <div class="form-sidebar">
-                    <div class="sidebar-card tips-card">
-                        <div class="sidebar-icon">
-                            <i class="fas fa-lightbulb"></i>
-                        </div>
-                        <h4>Consejos para registro</h4>
-                        <ul class="tips-list">
-                            <li><i class="fas fa-check-circle"></i> Verifique que el DNI sea correcto</li>
-                            <li><i class="fas fa-check-circle"></i> Use nombres completos y reales</li>
-                            <li><i class="fas fa-check-circle"></i> Solicite un teléfono válido</li>
-                            <li><i class="fas fa-check-circle"></i> El email es opcional pero útil</li>
-                            <li><i class="fas fa-check-circle"></i> Mantenga la dirección actualizada</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            </main>
         </div>
-    </main>
-
-    <footer class="dashboard-footer-main">
-        <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
-            <div class="footer-links">
-                <span><i class="fas fa-phone"></i> 921230909</span>
-                <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>
-            </div>
-        </div>
-    </footer>
+    </div>
 
     <script>
         // Validación en tiempo real del DNI

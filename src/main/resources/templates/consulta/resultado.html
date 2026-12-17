@@ -2,60 +2,55 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Factura de Servicio - INGECAR</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" th:href="@{/css/consulta-resultado.css}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" th:href="@{/css/monochrome.css}">
+    <title>Factura de Servicio - INGECAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
 </head>
 <body>
-    <header class="consulta-header">
-        <div class="header-container">
-            <div class="logo-section">
-                <div class="logo-icon">
-                    <i class="fas fa-car"></i>
-                </div>
-                <h1>Taller INGECAR</h1>
-            </div>
-            <nav class="main-nav">
-                <a href="/consulta" class="nav-link">
-                    <i class="fas fa-arrow-left"></i>
-                    <span>Volver</span>
-                </a>
-                <a href="/auth/login" class="nav-link logout">
-                    <i class="fas fa-sign-in-alt"></i>
-                    <span>Inicio Sistema</span>
-                </a>
-            </nav>
-        </div>
-    </header>
-    <div class="main-content">
-        <div class="container">
-            <div class="invoice-container" th:if="${orden != null}">
-                <div class="invoice-header">
-                    <div class="company-info">
-                        <h1><i class="fas fa-wrench"></i> TALLER MECATRÓNICA INGECAR</h1>
-                        <p class="company-subtitle">(Quenaya) - Especialistas Automotrices</p>
-                        <div class="company-details">
-                            <p><strong><i class="fas fa-map-marker-alt"></i> Dirección:</strong> AV. Huancane, Juliaca - Puno, Perú</p>
-                            <p><strong><i class="fas fa-id-card"></i> RUC:</strong> 20609924871</p>
-                            <p><strong><i class="fas fa-phone"></i> Teléfono:</strong> 921230909</p>
-                            <p><strong><i class="fas fa-envelope"></i> Email:</strong> ingecar@gmail.com</p>
-                            <p><strong><i class="fas fa-industry"></i> Sector:</strong> Servicios de mantenimiento y reparación automotriz</p>
-                        </div>
+    <div class="public">
+        <header class="public__bar">
+            <span class="public__brand">
+                <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
+                INGECAR
+            </span>
+            <span class="row">
+                <a href="/consulta" class="btn btn--text">Volver</a>
+                <a href="/auth/login" class="btn btn--text">Inicio Sistema</a>
+            </span>
+        </header>
+
+        <main class="public__main" style="display: block;">
+            <article class="doc" th:if="${orden != null}">
+                <header class="doc__header">
+                    <div class="doc__company">
+                        <h1>TALLER MECATRÓNICA INGECAR</h1>
+                        <p>(Quenaya) - Especialistas Automotrices</p>
+                        <dl>
+                            <dt>Dirección</dt>
+                            <dd>AV. Huancane, Juliaca - Puno, Perú</dd>
+                            <dt>RUC</dt>
+                            <dd>20609924871</dd>
+                            <dt>Teléfono</dt>
+                            <dd>921230909</dd>
+                            <dt>Email</dt>
+                            <dd>ingecar@gmail.com</dd>
+                            <dt>Sector</dt>
+                            <dd>Servicios de mantenimiento y reparación automotriz</dd>
+                        </dl>
                     </div>
-                    
-                    <div class="invoice-info">
-                        <div class="invoice-title">
-                            <h2><i class="fas fa-file-invoice"></i> FACTURA DE SERVICIO</h2>
-                            <div class="invoice-number">
-                                <span class="invoice-label">ORDEN #</span>
-                                <span class="invoice-value">[[${orden?.idOrden}]]</span>
-                            </div>
+
+                    <div class="doc__meta">
+                        <div class="doc__number">
+                            <small>Orden</small>
+                            #[[${orden?.idOrden}]]
                         </div>
-                        <div class="invoice-status">
+                        <div class="row">
                             <span th:if="${orden?.estado != null}"
-                                  th:classappend="${'status-' + #strings.replace(#strings.toLowerCase(orden.estado.name()), 'en_proceso', 'proceso')}">
+                                  th:classappend="${'chip chip--neutral status-' + #strings.replace(#strings.toLowerCase(orden.estado.name()), 'en_proceso', 'proceso')}">
                                 <span th:switch="${orden.estado.name()}">
                                     <span th:case="'pendiente'">PENDIENTE</span>
                                     <span th:case="'en_proceso'">EN PROCESO</span>
@@ -64,24 +59,29 @@
                                 </span>
                             </span>
                         </div>
-                        <div class="invoice-dates">
-                            <p><strong><i class="far fa-calendar-alt"></i> Fecha Ingreso:</strong> 
+                        <div class="doc__dates">
+                            <p>
+                                <strong>Fecha Ingreso:</strong>
                                 <span th:if="${orden?.fechaIngreso != null}">
                                     [[${#temporals.format(orden.fechaIngreso, 'dd/MM/yyyy HH:mm')}]]
                                 </span>
                                 <span th:unless="${orden?.fechaIngreso != null}">No registrada</span>
                             </p>
                             <p th:if="${orden?.fechaSalidaEstimada != null}">
-                                <strong><i class="far fa-clock"></i> Entrega Estimada:</strong> 
+                                <strong>Entrega Estimada:</strong>
                                 [[${#temporals.format(orden.fechaSalidaEstimada, 'dd/MM/yyyy HH:mm')}]]
                             </p>
                         </div>
                     </div>
-                </div>
-                <div class="section">
-                    <h3 class="section-title"><i class="fas fa-user-tie"></i> INFORMACIÓN DEL CLIENTE</h3>
-                    <div class="table-responsive">
-                        <table class="data-table">
+                </header>
+
+                <section class="doc__section">
+                    <h2 class="doc__section-title">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">badge</span>
+                        Información del Cliente
+                    </h2>
+                    <div class="table-wrap">
+                        <table class="doc__table">
                             <thead>
                                 <tr>
                                     <th>DNI</th>
@@ -95,8 +95,8 @@
                                 <tr>
                                     <td>[[${orden.cliente?.dni}]]</td>
                                     <td>[[${orden.cliente?.nombreCompleto}]]</td>
-                                    <td><i class="fas fa-phone"></i> [[${orden.cliente?.telefono}]]</td>
-                                    <td><i class="fas fa-envelope"></i> [[${orden.cliente?.email}]]</td>
+                                    <td>[[${orden.cliente?.telefono}]]</td>
+                                    <td>[[${orden.cliente?.email}]]</td>
                                     <td>
                                         <span th:if="${orden.cliente?.fechaRegistro != null}">
                                             [[${#temporals.format(orden.cliente.fechaRegistro, 'dd/MM/yyyy')}]]
@@ -107,11 +107,15 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-                <div class="section">
-                    <h3 class="section-title"><i class="fas fa-car"></i> INFORMACIÓN DEL VEHÍCULO</h3>
-                    <div class="table-responsive">
-                        <table class="data-table">
+                </section>
+
+                <section class="doc__section">
+                    <h2 class="doc__section-title">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">directions_car</span>
+                        Información del Vehículo
+                    </h2>
+                    <div class="table-wrap">
+                        <table class="doc__table">
                             <thead>
                                 <tr>
                                     <th>Placa</th>
@@ -123,7 +127,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><span class="badge-placa">[[${vehiculo?.placa}]]</span></td>
+                                    <td><span class="plate">[[${vehiculo?.placa}]]</span></td>
                                     <td>[[${vehiculo?.marca}]]</td>
                                     <td>[[${vehiculo?.modelo}]]</td>
                                     <td>[[${vehiculo?.anio}]]</td>
@@ -136,11 +140,15 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-                <div class="section">
-                    <h3 class="section-title"><i class="fas fa-users"></i> PERSONAL A CARGO</h3>
-                    <div class="table-responsive">
-                        <table class="data-table">
+                </section>
+
+                <section class="doc__section">
+                    <h2 class="doc__section-title">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">engineering</span>
+                        Personal a Cargo
+                    </h2>
+                    <div class="table-wrap">
+                        <table class="doc__table">
                             <thead>
                                 <tr>
                                     <th>Tipo</th>
@@ -150,7 +158,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><span class="badge badge-recepcion">Recepción</span></td>
+                                    <td><span class="chip chip--neutral">Recepción</span></td>
                                     <td>
                                         <span th:if="${orden?.usuarioRecepcion != null}">
                                             [[${orden.usuarioRecepcion.nombreCompleto}]]
@@ -160,7 +168,7 @@
                                     <td>Recepcionista</td>
                                 </tr>
                                 <tr>
-                                    <td><span class="badge badge-tecnico">Técnico</span></td>
+                                    <td><span class="chip chip--neutral">Técnico</span></td>
                                     <td>
                                         <span th:if="${orden?.tecnicoAsignado != null}">
                                             [[${orden.tecnicoAsignado.nombreCompleto}]]
@@ -172,11 +180,15 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-                <div class="section" th:if="${detallesServicio != null && !detallesServicio.isEmpty()}">
-                    <h3 class="section-title"><i class="fas fa-tools"></i> SERVICIOS REALIZADOS</h3>
-                    <div class="table-responsive">
-                        <table class="data-table">
+                </section>
+
+                <section class="doc__section" th:if="${detallesServicio != null && !detallesServicio.isEmpty()}">
+                    <h2 class="doc__section-title">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">handyman</span>
+                        Servicios Realizados
+                    </h2>
+                    <div class="table-wrap">
+                        <table class="doc__table">
                             <thead>
                                 <tr>
                                     <th>#</th>
@@ -193,110 +205,115 @@
                                     <td>[[${detalle.servicio?.nombreServicio}]]</td>
                                     <td>[[${detalle.servicio?.descripcion}]]</td>
                                     <td>[[${detalle.cantidad}]]</td>
-                                    <td>S/ [[${#numbers.formatDecimal(detalle.precioUnitario, 1, 2)}]]</td>
-                                    <td>S/ [[${#numbers.formatDecimal(detalle.cantidad * detalle.precioUnitario, 1, 2)}]]</td>
+                                    <td class="num">S/ [[${#numbers.formatDecimal(detalle.precioUnitario, 1, 2)}]]</td>
+                                    <td class="num">S/ [[${#numbers.formatDecimal(detalle.cantidad * detalle.precioUnitario, 1, 2)}]]</td>
                                 </tr>
-                                <tr class="total-row">
+                                <tr>
                                     <td colspan="5" style="text-align: right;"><strong>Total Servicios:</strong></td>
-                                    <td>
-                                        <strong>
-                                            S/ [[${orden.costoTotal != null ? #numbers.formatDecimal(orden.costoTotal, 1, 2) : '0.00'}]]
-                                        </strong>
+                                    <td class="num">
+                                        <strong>S/ [[${orden.costoTotal != null ? #numbers.formatDecimal(orden.costoTotal, 1, 2) : '0.00'}]]</strong>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-                </div>
-                <div class="section" th:unless="${detallesServicio != null && !detallesServicio.isEmpty()}">
-                    <h3 class="section-title"><i class="fas fa-tools"></i> SERVICIOS REALIZADOS</h3>
-                    <div class="alert alert-info">
-                        <i class="fas fa-info-circle"></i> No se registraron servicios detallados para esta orden.
+                </section>
+
+                <section class="doc__section" th:unless="${detallesServicio != null && !detallesServicio.isEmpty()}">
+                    <h2 class="doc__section-title">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">handyman</span>
+                        Servicios Realizados
+                    </h2>
+                    <div class="doc__note">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">info</span>
+                        No se registraron servicios detallados para esta orden.
                     </div>
-                </div>
-                <div class="section">
-                    <h3 class="section-title"><i class="fas fa-money-bill-wave"></i> RESUMEN DE COSTOS</h3>
+                </section>
+
+                <section class="doc__section">
+                    <h2 class="doc__section-title">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">payments</span>
+                        Resumen de Costos
+                    </h2>
                     <div class="cost-summary">
                         <div class="cost-row" th:if="${orden?.subtotal != null}">
-                            <span>Subtotal:</span>
-                            <span>S/ [[${#numbers.formatDecimal(orden.subtotal, 1, 2)}]]</span>
+                            <span>Subtotal</span>
+                            <span class="money">S/ [[${#numbers.formatDecimal(orden.subtotal, 1, 2)}]]</span>
                         </div>
-                        <div class="cost-row total">
-                            <span><strong>TOTAL ESTIMADO:</strong></span>
-                            <span><strong>S/ [[${#numbers.formatDecimal(orden?.costoTotal != null ? orden.costoTotal : 0, 1, 2)}]]</strong></span>
-                        </div>
-                        <div class="cost-notice">
-                            <p><i class="fas fa-info-circle"></i> Nota: Los precios son estimados y pueden variar según la complejidad del servicio.</p>
+                        <div class="cost-row cost-row--total">
+                            <span>TOTAL ESTIMADO</span>
+                            <span class="money">S/ [[${#numbers.formatDecimal(orden?.costoTotal != null ? orden.costoTotal : 0, 1, 2)}]]</span>
                         </div>
                     </div>
-                </div>
-                <div class="section guarantee-section">
-                    <h3 class="section-title"><i class="fas fa-shield-alt"></i> INFORMACIÓN DE GARANTÍA Y CONTACTO</h3>
-                    <div class="guarantee-info">
-                        <div class="guarantee-item">
-                            <i class="fas fa-calendar-check"></i>
-                            <div>
-                                <h4>Garantía del Servicio</h4>
-                                <p>90 días en mano de obra y repuestos instalados</p>
-                            </div>
+                    <p class="cost-note">
+                        Nota: Los precios son estimados y pueden variar según la complejidad del servicio.
+                    </p>
+                </section>
+
+                <section class="doc__section">
+                    <h2 class="doc__section-title">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">verified_user</span>
+                        Información de Garantía y Contacto
+                    </h2>
+                    <div class="doc__grid">
+                        <div class="stack-1">
+                            <strong>Garantía del Servicio</strong>
+                            <span class="text-muted">90 días en mano de obra y repuestos instalados</span>
                         </div>
-                        <div class="guarantee-item">
-                            <i class="fas fa-headset"></i>
-                            <div>
-                                <h4>Atención al Cliente</h4>
-                                <p>Martes a Sábado: 8:00 AM - 6:00 PM</p>
-                                <p>Domingo y Lunes: Cerrado</p>
-                            </div>
+                        <div class="stack-1">
+                            <strong>Atención al Cliente</strong>
+                            <span class="text-muted">Martes a Sábado: 8:00 AM - 6:00 PM</span>
+                            <span class="text-muted">Domingo y Lunes: Cerrado</span>
                         </div>
-                        <div class="guarantee-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Visítenos</h4>
-                                <p>AV. Huancane, Juliaca - Puno</p>
-                                <p>Perú</p>
-                            </div>
+                        <div class="stack-1">
+                            <strong>Visítenos</strong>
+                            <span class="text-muted">AV. Huancane, Juliaca - Puno</span>
+                            <span class="text-muted">Perú</span>
                         </div>
                     </div>
-                </div>
-                <div class="action-buttons">
-                    <button type="button" onclick="window.print()" class="btn btn-primary print-btn">
-                        <i class="fas fa-print"></i> Imprimir Factura
+                </section>
+
+                <div class="doc-actions" style="padding: 0 24px 24px;">
+                    <button type="button" onclick="window.print()" class="btn btn--filled print-btn">
+                        <span class="material-symbols-outlined" aria-hidden="true">print</span>
+                        Imprimir Factura
                     </button>
-                    <a href="/consulta/estado" class="btn btn-secondary">
-                        <i class="fas fa-search"></i> Nueva Consulta
+                    <a href="/consulta/estado" class="btn btn--tonal">
+                        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                        Nueva Consulta
                     </a>
-                    <a href="/consulta" class="btn btn-outline">
-                        <i class="fas fa-home"></i> Volver al Inicio
+                    <a href="/consulta" class="btn btn--outlined">
+                        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                        Volver al Inicio
                     </a>
                 </div>
-            </div>
-            <div class="error-container" th:if="${error != null}">
-                <div class="error-icon">
-                    <i class="fas fa-exclamation-triangle"></i>
-                </div>
+            </article>
+
+            <div class="error-page" th:if="${error != null}">
+                <span class="material-symbols-outlined" aria-hidden="true">search_off</span>
                 <h2>No se encontró información</h2>
-                <p class="error-message">[[${error}]]</p>
-                <div class="action-buttons">
-                    <a href="/consulta/estado" class="btn btn-primary">
-                        <i class="fas fa-redo"></i> Intentar con otra placa
+                <p>[[${error}]]</p>
+                <div class="row" style="justify-content: center;">
+                    <a href="/consulta/estado" class="btn btn--filled">
+                        <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+                        Intentar con otra placa
                     </a>
-                    <a href="/consulta" class="btn btn-secondary">
-                        <i class="fas fa-home"></i> Volver al Inicio
+                    <a href="/consulta" class="btn btn--outlined">
+                        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                        Volver al Inicio
                     </a>
                 </div>
             </div>
-        </div>
+        </main>
+
+        <footer class="public__footer">
+            <span>Taller INGECAR © 2026</span>
+            <span>921230909</span>
+            <span>ingecar@gmail.com</span>
+            <span>RUC: 20609924871</span>
+        </footer>
     </div>
-    <footer class="consulta-footer">
-        <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
-            <div class="footer-links">
-                <span><i class="fas fa-phone"></i> 921230909</span>
-                <span><i class="fas fa-envelope"></i> ingecar@gmail.com</span>
-                <span><i class="fas fa-id-card"></i> RUC: 20609924871</span>
-            </div>
-        </div>
-    </footer>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const style = document.createElement('style');

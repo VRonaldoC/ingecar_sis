@@ -2,172 +2,166 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Servicios Realizados - INGECAR</title>
-    <link rel="stylesheet" th:href="@{/css/reportes-servicios.css}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" th:href="@{/css/monochrome.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Servicios Realizados - INGECAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
 </head>
 <body>
-    <header class="dashboard-header">
-        <div class="header-container">
-            <div class="logo-section">
-                <div class="logo-icon">
-                    <i class="fas fa-car-alt"></i>
-                </div>
-                <h1>Taller Automotriz INGECAR</h1>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+    <div class="app">
+        <aside class="drawer" aria-label="Navegación principal">
+            <div class="drawer__brand">
+                <span class="brand-mark material-symbols-outlined" aria-hidden="true">directions_car</span>
+                <span class="brand-text">
+                    <strong>INGECAR</strong>
+                    <small>Taller automotriz</small>
+                </span>
+                <label class="drawer__close icon-btn" for="nav-toggle" aria-label="Cerrar menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </label>
             </div>
-            <nav class="main-nav">
-                <a href="/" class="nav-link">
-                    <i class="fas fa-home"></i>
-                    <span>Inicio</span>
+            <nav class="drawer__nav">
+                <a href="/" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
+                    <span class="nav-item__label">Inicio</span>
                 </a>
-                <a href="/clientes" class="nav-link">
-                    <i class="fas fa-users"></i>
-                    <span>Clientes</span>
+                <a href="/clientes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">group</span>
+                    <span class="nav-item__label">Clientes</span>
                 </a>
-                <a href="/ordenes" class="nav-link">
-                    <i class="fas fa-clipboard-list"></i>
-                    <span>Órdenes</span>
+                <a href="/ordenes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                    <span class="nav-item__label">Órdenes</span>
                 </a>
-                <a href="/catalogos" class="nav-link">
-                    <i class="fas fa-tools"></i>
-                    <span>Servicios</span>
+                <a href="/catalogos" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">handyman</span>
+                    <span class="nav-item__label">Servicios</span>
                 </a>
-                <a href="/reportes" class="nav-link active">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>Reportes</span>
+                <a href="/reportes" class="nav-item is-active">
+                    <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
+                    <span class="nav-item__label">Reportes</span>
                 </a>
-                <a href="/usuarios" class="nav-link">
-                    <i class="fas fa-user-cog"></i>
-                    <span>Usuarios</span>
-                </a>
-                <a href="/auth/logout" class="nav-link logout">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Salir</span>
+                <a href="/usuarios" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+                    <span class="nav-item__label">Usuarios</span>
                 </a>
             </nav>
-        </div>
-    </header>
-
-    <main class="main-content">
-        <div class="container">
-            <!-- Encabezado -->
-            <div class="page-header">
-                <div class="page-title">
-                    <div class="title-icon">
-                        <i class="fas fa-file-invoice-dollar"></i>
-                    </div>
-                    <h1>Servicios Realizados</h1>
-                </div>
-                <a href="/reportes" class="btn-back">
-                    <i class="fas fa-arrow-left"></i>
-                    Volver a Reportes
+            <div class="drawer__footer">
+                <a href="/auth/logout" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                    <span class="nav-item__label">Salir</span>
                 </a>
+                <p class="drawer__caption">Quenaya, Puno · 921230909</p>
             </div>
-            
-            <!-- Alerta de filtro -->
-            <div th:if="${mostrandoFiltrado}" class="filter-alert">
-                <div class="alert-content">
-                    <div class="alert-text">
-                        <p>Mostrando servicios realizados del <strong>[[${fechaInicio}]]</strong> al <strong>[[${fechaFin}]]</strong></p>
+        </aside>
+
+        <div class="content-area">
+            <header class="app-bar">
+                <label class="icon-btn" for="nav-toggle" aria-label="Abrir menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </label>
+                <span class="app-bar__title">INGECAR</span>
+            </header>
+
+            <main class="content">
+                <div class="page-head">
+                    <div class="page-head__title">
+                        <h1>Servicios Realizados</h1>
+                        <p class="page-head__sub">Órdenes de servicio en el rango de fechas</p>
                     </div>
-                    <a href="/reportes/servicios" class="btn-sm">
-                        <i class="fas fa-times"></i>
+                    <div class="page-head__actions">
+                        <a href="/reportes" class="btn btn--outlined">
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                            Volver a Reportes
+                        </a>
+                    </div>
+                </div>
+
+                <div th:if="${mostrandoFiltrado}" class="alert alert--info">
+                    <span class="material-symbols-outlined" aria-hidden="true">filter_alt</span>
+                    <span class="grow">Mostrando servicios realizados del <strong>[[${fechaInicio}]]</strong> al <strong>[[${fechaFin}]]</strong></span>
+                    <a href="/reportes/servicios" class="btn btn--text btn--sm">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">close</span>
                         Limpiar Filtro
                     </a>
                 </div>
-            </div>
-            
-            <!-- Tabla de servicios -->
-            <div class="services-table-container">
-                <h3 class="table-title">
-                    <i class="fas fa-list"></i>
-                    Lista de Servicios
-                </h3>
-                
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>ID Orden</th>
-                            <th>Vehículo</th>
-                            <th>Cliente</th>
-                            <th>Fecha</th>
-                            <th>Estado</th>
-                            <th>Costo</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr th:each="o : ${ordenes}">
-                            <td><strong>#[[${o.idOrden}]]</strong></td>
-                            <td>[[${o.vehiculo.placa}]]</td>
-                            <td>[[${o.cliente.nombreCompleto}]]</td>
-                            <td th:text="${#temporals.format(o.fechaIngreso, 'dd/MM/yyyy')}"></td>
-                                <td>
-                                    <span class="status-badge"
-                                        th:switch="${o.estado.name()}">
-                                        <span th:case="'pendiente'" class="badge-pending">PENDIENTE</span>
-                                        <span th:case="'en_proceso'" class="badge-process">EN PROCESO</span>
-                                        <span th:case="'completado'" class="badge-completed">COMPLETADO</span>
-                                        <span th:case="'entregado'" class="badge-delivered">ENTREGADO</span>
-                                    </span>
-                                </td>
-                            <td><strong>S/ [[${o.costoTotal != null ? #numbers.formatDecimal(o.costoTotal, 1, 2) : '0.00'}]]</strong></td>
-                            <td>
-                                <a th:href="@{/ordenes/id/{id}(id=${o.idOrden})}" class="btn-action">
-                                    <i class="fas fa-eye"></i>
-                                    Ver Detalle
-                                </a>
-                            </td>
-                        </tr>
-                        <tr th:if="${ordenes.empty}">
-                            <td colspan="7">
-                                <div class="empty-message">
-                                    <i class="fas fa-inbox"></i>
-                                    <p>No hay órdenes en este rango de fechas.</p>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            
-            <!-- Filtros -->
-            <div class="filter-section">
-                <h3 class="section-title">
-                    <i class="fas fa-filter"></i>
-                    Filtrar por Fecha
-                </h3>
-                <form action="/reportes/servicios" method="get" class="filter-form">
-                    <div class="form-group">
-                        <label class="form-label" for="fechaInicio">Fecha Inicio</label>
-                        <input type="date" id="fechaInicio" name="fechaInicio" th:value="${fechaInicio}" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="fechaFin">Fecha Fin</label>
-                        <input type="date" id="fechaFin" name="fechaFin" th:value="${fechaFin}" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-filter"></i>
+
+                <section class="card card--outlined mb-5">
+                    <h2 class="card__title mb-4">
+                        <span class="material-symbols-outlined" aria-hidden="true">list</span>
+                        Filtrar por Fecha
+                    </h2>
+                    <form action="/reportes/servicios" method="get" class="row row--wrap">
+                        <div class="field" style="min-width: 200px;">
+                            <input type="date" id="fechaInicio" name="fechaInicio" th:value="${fechaInicio}" class="field__input" required>
+                            <label class="field__label" for="fechaInicio">Fecha Inicio</label>
+                        </div>
+                        <div class="field" style="min-width: 200px;">
+                            <input type="date" id="fechaFin" name="fechaFin" th:value="${fechaFin}" class="field__input" required>
+                            <label class="field__label" for="fechaFin">Fecha Fin</label>
+                        </div>
+                        <button type="submit" class="btn btn--filled">
+                            <span class="material-symbols-outlined" aria-hidden="true">filter_alt</span>
                             Aplicar Filtro
                         </button>
+                    </form>
+                </section>
+
+                <div class="table-card">
+                    <div class="table-wrap">
+                        <table class="table data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Orden</th>
+                                    <th>Vehículo</th>
+                                    <th>Cliente</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                    <th class="num">Costo</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="o : ${ordenes}">
+                                    <td><strong>#[[${o.idOrden}]]</strong></td>
+                                    <td><span class="plate-chip">[[${o.vehiculo.placa}]]</span></td>
+                                    <td>[[${o.cliente.nombreCompleto}]]</td>
+                                    <td th:text="${#temporals.format(o.fechaIngreso, 'dd/MM/yyyy')}"></td>
+                                    <td>
+                                        <span class="status-badge" th:switch="${o.estado.name()}">
+                                            <span th:case="'pendiente'" class="chip chip--pending">PENDIENTE</span>
+                                            <span th:case="'en_proceso'" class="chip chip--process">EN PROCESO</span>
+                                            <span th:case="'completado'" class="chip chip--done">COMPLETADO</span>
+                                            <span th:case="'entregado'" class="chip chip--delivered">ENTREGADO</span>
+                                        </span>
+                                    </td>
+                                    <td class="num money">S/ [[${o.costoTotal != null ? #numbers.formatDecimal(o.costoTotal, 1, 2) : '0.00'}]]</td>
+                                    <td>
+                                        <a th:href="@{/ordenes/id/{id}(id=${o.idOrden})}" class="btn btn--text btn--sm">
+                                            <span class="material-symbols-outlined icon--sm" aria-hidden="true">visibility</span>
+                                            Ver Detalle
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr th:if="${ordenes.empty}">
+                                    <td colspan="7">
+                                        <div class="empty">
+                                            <span class="material-symbols-outlined" aria-hidden="true">inbox</span>
+                                            <h3>No hay órdenes en este rango de fechas</h3>
+                                            <p>Prueba con otro rango o limpia el filtro.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-
-                </form>
-            </div>
+                </div>
+            </main>
         </div>
-    </main>
-
-    <footer class="dashboard-footer-main">
-        <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
-            <div class="footer-links">
-                <span><i class="fas fa-phone"></i> 921230909</span>
-                <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>
-            </div>
-        </div>
-    </footer>
+    </div>
 </body>
 </html>

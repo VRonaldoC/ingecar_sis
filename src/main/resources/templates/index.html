@@ -2,169 +2,155 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>INGECAR - Panel de Control</title>
-    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" th:href="@{/css/monochrome.css}">
+    <title>Panel de Control - INGECAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
 </head>
 <body>
-    <header class="dashboard-header">
-        <div class="header-container">
-            <div class="logo-section">
-                <div class="logo-icon">
-                    <i class="fas fa-car-alt"></i>
-                </div>
-                <h1>Taller Automotriz INGECAR</h1>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+    <div class="app">
+        <aside class="drawer" aria-label="Navegación principal">
+            <div class="drawer__brand">
+                <span class="brand-mark material-symbols-outlined" aria-hidden="true">directions_car</span>
+                <span class="brand-text">
+                    <strong>INGECAR</strong>
+                    <small>Taller automotriz</small>
+                </span>
+                <label class="drawer__close icon-btn" for="nav-toggle" aria-label="Cerrar menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </label>
             </div>
-            <nav class="main-nav">
-                <a href="/clientes" class="nav-link">
-                    <i class="fas fa-users"></i>
-                    <span>Clientes</span>
+            <nav class="drawer__nav">
+                <a href="/" class="nav-item is-active">
+                    <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
+                    <span class="nav-item__label">Inicio</span>
                 </a>
-                <a href="/ordenes" class="nav-link">
-                    <i class="fas fa-clipboard-list"></i>
-                    <span>Órdenes</span>
+                <a href="/clientes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">group</span>
+                    <span class="nav-item__label">Clientes</span>
                 </a>
-                <a href="/catalogos" class="nav-link">
-                    <i class="fas fa-tools"></i>
-                    <span>Servicios</span>
+                <a href="/ordenes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                    <span class="nav-item__label">Órdenes</span>
                 </a>
-                <a href="/reportes" class="nav-link">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>Reportes</span>
+                <a href="/catalogos" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">handyman</span>
+                    <span class="nav-item__label">Servicios</span>
                 </a>
-                <a href="/usuarios" class="nav-link">
-                    <i class="fas fa-user-cog"></i>
-                    <span>Usuarios</span>
+                <a href="/reportes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
+                    <span class="nav-item__label">Reportes</span>
                 </a>
-                <a href="/auth/logout" class="nav-link logout">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Salir</span>
+                <a href="/usuarios" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+                    <span class="nav-item__label">Usuarios</span>
                 </a>
             </nav>
-        </div>
-    </header>
-
-    <main class="dashboard-main">
-        <div class="container">
-            <!-- Encabezado del panel -->
-            <div class="welcome-card">
-                <div class="welcome-content">
-                    <h2 class="welcome-title">Panel de Control</h2>
-                    <p class="welcome-subtitle">Bienvenido al sistema de gestión de órdenes de servicio</p>
-                </div>
-                <div class="user-info">
-                    <div class="user-avatar">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <div class="user-details">
-                        <h3>[[${usuario.nombreCompleto}]]</h3>
-                        <span class="user-role">[[${usuario.rol}]]</span>
+            <div class="drawer__footer">
+                <div class="drawer__user">
+                    <span class="avatar material-symbols-outlined" aria-hidden="true">person</span>
+                    <div class="drawer__user-info">
+                        <strong>[[${usuario.nombreCompleto}]]</strong>
+                        <span>[[${usuario.rol}]]</span>
                     </div>
                 </div>
+                <a href="/auth/logout" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                    <span class="nav-item__label">Salir</span>
+                </a>
+                <p class="drawer__caption">Quenaya, Puno · 921230909</p>
             </div>
+        </aside>
 
-            <!-- Estadísticas principales -->
-            <div class="stats-grid">
-                <div class="stat-card clients-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-users"></i>
+        <div class="content-area">
+            <header class="app-bar">
+                <label class="icon-btn" for="nav-toggle" aria-label="Abrir menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </label>
+                <span class="app-bar__title">INGECAR</span>
+            </header>
+
+            <main class="content">
+                <div class="page-head">
+                    <div class="page-head__title">
+                        <h1>Panel de Control</h1>
+                        <p class="page-head__sub">Bienvenido al sistema de gestión de órdenes de servicio</p>
                     </div>
-                    <div class="stat-content">
-                        <h3 class="stat-number">[[${totalClientes}]]</h3>
-                        <p class="stat-title">Clientes Registrados</p>
-                        <a href="/clientes" class="stat-action">
-                            Ver todos <i class="fas fa-arrow-right"></i>
+                </div>
+
+                <div class="kpi-grid">
+                    <section class="kpi">
+                        <div class="kpi__top">
+                            <span class="kpi__icon"><span class="material-symbols-outlined" aria-hidden="true">group</span></span>
+                        </div>
+                        <div class="kpi__value">[[${totalClientes}]]</div>
+                        <div class="kpi__label">Clientes Registrados</div>
+                        <a href="/clientes" class="kpi__action">Ver todos
+                            <span class="material-symbols-outlined icon--sm" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    </section>
+
+                    <section class="kpi">
+                        <div class="kpi__top">
+                            <span class="kpi__icon"><span class="material-symbols-outlined" aria-hidden="true">pending_actions</span></span>
+                        </div>
+                        <div class="kpi__value">[[${ordenesEnProceso}]]</div>
+                        <div class="kpi__label">Órdenes en Proceso</div>
+                        <a href="/ordenes" class="kpi__action">Gestionar
+                            <span class="material-symbols-outlined icon--sm" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    </section>
+
+                    <section class="kpi">
+                        <div class="kpi__top">
+                            <span class="kpi__icon"><span class="material-symbols-outlined" aria-hidden="true">task_alt</span></span>
+                        </div>
+                        <div class="kpi__value">[[${ordenesCompletadas}]]</div>
+                        <div class="kpi__label">Órdenes Completadas</div>
+                        <p class="text-muted">Listas para entregar</p>
+                    </section>
+
+                    <section class="kpi">
+                        <div class="kpi__top">
+                            <span class="kpi__icon"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span></span>
+                        </div>
+                        <div class="kpi__value">[[${ordenesEntregadas}]]</div>
+                        <div class="kpi__label">Órdenes Entregadas</div>
+                        <p class="text-muted">Ya entregadas al cliente</p>
+                    </section>
+                </div>
+
+                <section class="section">
+                    <h2 class="section__title">Acciones Rápidas</h2>
+                    <div class="quick-grid">
+                        <a href="/ordenes" class="quick-card">
+                            <span class="quick-card__icon material-symbols-outlined" aria-hidden="true">assignment</span>
+                            <h3>Órdenes</h3>
+                            <p>Gestionar órdenes de servicio</p>
+                        </a>
+                        <a href="/clientes/nuevo" class="quick-card">
+                            <span class="quick-card__icon material-symbols-outlined" aria-hidden="true">person_add</span>
+                            <h3>Nuevo Cliente</h3>
+                            <p>Registrar nuevo cliente</p>
+                        </a>
+                        <a href="/reportes" class="quick-card">
+                            <span class="quick-card__icon material-symbols-outlined" aria-hidden="true">receipt_long</span>
+                            <h3>Generar Reporte</h3>
+                            <p>Reportes financieros</p>
+                        </a>
+                        <a href="/catalogos" class="quick-card">
+                            <span class="quick-card__icon material-symbols-outlined" aria-hidden="true">handyman</span>
+                            <h3>Servicios</h3>
+                            <p>Gestionar catálogo</p>
                         </a>
                     </div>
-                </div>
-
-                <div class="stat-card pending-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <div class="stat-content">
-                        <h3 class="stat-number">[[${ordenesEnProceso}]]</h3>
-                        <p class="stat-title">Órdenes en Proceso</p>
-                        <a href="/ordenes" class="stat-action">
-                            Gestionar <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="stat-card process-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <div class="stat-content">
-                        <h3 class="stat-number">[[${ordenesCompletadas}]]</h3>
-                        <p class="stat-title">Órdenes Completadas</p>
-                        <p class="stat-desc">Listas para entregar</p>
-                    </div>
-                </div>
-
-                <div class="stat-card completed-card">
-                    <div class="stat-icon">
-                        <i class="fas fa-check-circle"></i>
-                    </div>
-                    <div class="stat-content">
-                        <h3 class="stat-number">[[${ordenesEntregadas}]]</h3>
-                        <p class="stat-title">Órdenes Entregadas</p>
-                        <p class="stat-desc">Ya entregadas al cliente</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Acciones rápidas -->
-            <div class="quick-actions">
-                <h3 class="section-title">Acciones Rápidas</h3>
-                <div class="actions-grid">
-                    <a href="/ordenes" class="action-card">
-                        <div class="action-icon new-order">
-                            <i class="fas fa-clipboard-list"></i>
-                        </div>
-                        <h4>Órdenes</h4>
-                        <p>Gestionar órdenes de servicio</p>
-                    </a>
-                    
-                    <a href="/clientes/nuevo" class="action-card">
-                        <div class="action-icon new-client">
-                            <i class="fas fa-user-plus"></i>
-                        </div>
-                        <h4>Nuevo Cliente</h4>
-                        <p>Registrar nuevo cliente</p>
-                    </a>
-                    
-                    <a href="/reportes" class="action-card">
-                        <div class="action-icon reports">
-                            <i class="fas fa-file-invoice-dollar"></i>
-                        </div>
-                        <h4>Generar Reporte</h4>
-                        <p>Reportes financieros</p>
-                    </a>
-                    
-                    <a href="/catalogos" class="action-card">
-                        <div class="action-icon services">
-                            <i class="fas fa-concierge-bell"></i>
-                        </div>
-                        <h4>Servicios</h4>
-                        <p>Gestionar catálogo</p>
-                    </a>
-                </div>
-            </div>
-
+                </section>
+            </main>
         </div>
-    </main>
-
-    <footer class="dashboard-footer-main">
-        <div class="footer-container">
-            <p>Sistema de Gestión de Órdenes - Taller INGECAR &copy; 2026</p>
-            <div class="footer-links">
-                <span><i class="fas fa-phone"></i> 921230909</span>
-                <span><i class="fas fa-map-marker-alt"></i> Quenaya, Puno</span>
-            </div>
-        </div>
-    </footer>
+    </div>
 </body>
 </html>
