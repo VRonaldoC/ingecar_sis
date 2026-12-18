@@ -164,7 +164,7 @@
                                     <select name="estado" id="estado" class="field__input">
                                         <option th:each="e : ${estados}"
                                                 th:value="${e}"
-                                                th:text="${e.name()}"
+                                                th:text="${#strings.capitalize(#strings.replace(e.name(), '_', ' '))}"
                                                 th:selected="${orden.estado == e}"></option>
                                     </select>
                                     <label class="field__label" for="estado">Estado del trabajo</label>
