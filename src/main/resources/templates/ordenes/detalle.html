@@ -25,27 +25,35 @@
                 </label>
             </div>
             <nav class="drawer__nav">
-                <a href="/" class="nav-item">
+                <a th:href="${session.usuario != null and session.usuario.tecnico} ? '/tecnico' : (${session.usuario != null and session.usuario.recepcionista} ? '/recepcion' : '/')" class="nav-item">
                     <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
                     <span class="nav-item__label">Inicio</span>
                 </a>
-                <a href="/clientes" class="nav-item">
+                <a href="/clientes" class="nav-item" th:if="${session.usuario == null or !session.usuario.tecnico}">
                     <span class="material-symbols-outlined" aria-hidden="true">group</span>
                     <span class="nav-item__label">Clientes</span>
                 </a>
-                <a href="/ordenes" class="nav-item is-active">
+                <a href="/ordenes" class="nav-item is-active" th:if="${session.usuario == null or !session.usuario.tecnico}">
                     <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
                     <span class="nav-item__label">Órdenes</span>
                 </a>
-                <a href="/catalogos" class="nav-item">
+                <a href="/recepcion/entrega" class="nav-item" th:if="${session.usuario != null and session.usuario.recepcionista}">
+                    <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                    <span class="nav-item__label">Entrega</span>
+                </a>
+                <a href="/tecnico/ordenes" class="nav-item" th:if="${session.usuario != null and session.usuario.tecnico}">
+                    <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                    <span class="nav-item__label">Mis Órdenes</span>
+                </a>
+                <a href="/catalogos" class="nav-item" th:if="${session.usuario == null or session.usuario.administrador}">
                     <span class="material-symbols-outlined" aria-hidden="true">handyman</span>
                     <span class="nav-item__label">Servicios</span>
                 </a>
-                <a href="/reportes" class="nav-item">
+                <a href="/reportes" class="nav-item" th:if="${session.usuario == null or session.usuario.administrador}">
                     <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
                     <span class="nav-item__label">Reportes</span>
                 </a>
-                <a href="/usuarios" class="nav-item">
+                <a href="/usuarios" class="nav-item" th:if="${session.usuario == null or session.usuario.administrador}">
                     <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
                     <span class="nav-item__label">Usuarios</span>
                 </a>
@@ -245,9 +253,11 @@
                 <section class="card card--outlined">
                     <h2 class="info-card__title">
                         <span class="material-symbols-outlined" aria-hidden="true">sync</span>
-                        Cambiar Estado
+                        Acciones de la Orden
                     </h2>
-                    <div class="row row--wrap">
+
+                    <!-- Administrador: control total del estado -->
+                    <div class="row row--wrap" th:if="${esAdmin}">
                         <a th:if="${!orden.entregado}"
                            th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${orden.idOrden}, estado='en_proceso')}" 
                            class="btn btn--tonal">
@@ -270,6 +280,59 @@
                             <span class="material-symbols-outlined" aria-hidden="true">done_all</span>
                             Orden entregada: no admite más cambios de estado
                         </span>
+                    </div>
+
+                    <!-- Técnico: diagnóstico y avance -->
+                    <div class="row row--wrap" th:if="${esTecnico}">
+                        <a th:href="@{/ordenes/diagnostico/{id}(id=${orden.idOrden})}" class="btn btn--tonal">
+                            <span class="material-symbols-outlined" aria-hidden="true">stethoscope</span>
+                            Actualizar diagnóstico
+                        </a>
+                        <form th:if="${!orden.completado and !orden.entregado}"
+                              th:action="@{/ordenes/avance/{id}(id=${orden.idOrden})}" method="post">
+                            <input type="hidden" name="estado" th:value="${orden.pendiente ? 'en_proceso' : 'completado'}">
+                            <button type="submit" class="btn btn--filled"
+                                    onclick="return confirm('¿Registrar este avance?');">
+                                <span class="material-symbols-outlined" aria-hidden="true"
+                                      th:text="${orden.pendiente ? 'play_arrow' : 'check'}">play_arrow</span>
+                                <span th:text="${orden.pendiente ? 'Marcar avance: iniciar' : 'Marcar avance: completar'}">Marcar avance</span>
+                            </button>
+                        </form>
+                        <span th:if="${orden.completado}" class="chip chip--done">
+                            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                            Trabajo completado
+                        </span>
+                    </div>
+
+                    <!-- Recepción: entrega del vehículo -->
+                    <div class="row row--wrap" th:if="${esRecepcion}">
+                        <form th:if="${orden.completado}" th:action="@{/ordenes/entregar/{id}(id=${orden.idOrden})}" method="post">
+                            <button type="submit" class="btn btn--filled"
+                                    onclick="return confirm('¿Confirmar la entrega del vehículo?');">
+                                <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                                Entregar Vehículo
+                            </button>
+                        </form>
+                        <span th:if="${orden.pendiente}" class="chip chip--pending">
+                            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                            Aún pendiente de trabajo
+                        </span>
+                        <span th:if="${orden.enProceso}" class="chip chip--process">
+                            <span class="material-symbols-outlined" aria-hidden="true">build</span>
+                            Trabajo en proceso
+                        </span>
+                        <span th:if="${orden.entregado}" class="chip chip--delivered">
+                            <span class="material-symbols-outlined" aria-hidden="true">done_all</span>
+                            Vehículo ya entregado
+                        </span>
+                    </div>
+
+                    <!-- Factura PDF para administración -->
+                    <div class="mt-4" th:if="${esAdmin}">
+                        <a th:href="@{/factura/pdf/{id}(id=${orden.idOrden})}" class="btn btn--outlined">
+                            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+                            Descargar Factura PDF
+                        </a>
                     </div>
                 </section>
             </main>

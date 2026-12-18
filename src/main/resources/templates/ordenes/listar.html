@@ -25,27 +25,35 @@
                 </label>
             </div>
             <nav class="drawer__nav">
-                <a href="/" class="nav-item">
+                <a th:href="${session.usuario != null and session.usuario.tecnico} ? '/tecnico' : (${session.usuario != null and session.usuario.recepcionista} ? '/recepcion' : '/')" class="nav-item">
                     <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
                     <span class="nav-item__label">Inicio</span>
                 </a>
-                <a href="/clientes" class="nav-item">
+                <a href="/clientes" class="nav-item" th:if="${session.usuario == null or !session.usuario.tecnico}">
                     <span class="material-symbols-outlined" aria-hidden="true">group</span>
                     <span class="nav-item__label">Clientes</span>
                 </a>
-                <a href="/ordenes" class="nav-item is-active">
+                <a href="/ordenes" class="nav-item is-active" th:if="${session.usuario == null or !session.usuario.tecnico}">
                     <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
                     <span class="nav-item__label">Órdenes</span>
                 </a>
-                <a href="/catalogos" class="nav-item">
+                <a href="/recepcion/entrega" class="nav-item" th:if="${session.usuario != null and session.usuario.recepcionista}">
+                    <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                    <span class="nav-item__label">Entrega</span>
+                </a>
+                <a href="/tecnico/ordenes" class="nav-item" th:if="${session.usuario != null and session.usuario.tecnico}">
+                    <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                    <span class="nav-item__label">Mis Órdenes</span>
+                </a>
+                <a href="/catalogos" class="nav-item" th:if="${session.usuario == null or session.usuario.administrador}">
                     <span class="material-symbols-outlined" aria-hidden="true">handyman</span>
                     <span class="nav-item__label">Servicios</span>
                 </a>
-                <a href="/reportes" class="nav-item">
+                <a href="/reportes" class="nav-item" th:if="${session.usuario == null or session.usuario.administrador}">
                     <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
                     <span class="nav-item__label">Reportes</span>
                 </a>
-                <a href="/usuarios" class="nav-item">
+                <a href="/usuarios" class="nav-item" th:if="${session.usuario == null or session.usuario.administrador}">
                     <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
                     <span class="nav-item__label">Usuarios</span>
                 </a>
@@ -74,7 +82,7 @@
                         <p class="page-head__sub">Estado, costo y acciones de cada orden</p>
                     </div>
                     <div class="page-head__actions">
-                        <a href="/reportes" class="btn btn--outlined">
+                        <a href="/reportes" class="btn btn--outlined" th:if="${esAdmin}">
                             <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
                             Ver Reportes
                         </a>
@@ -138,19 +146,20 @@
                                                 <span class="material-symbols-outlined icon--sm" aria-hidden="true">visibility</span>
                                                 Ver
                                             </a>
-                                            <a th:href="@{/ordenes/editar/{id}(id=${o.idOrden})}" class="btn btn--text btn--sm">
+                                            <a th:href="@{/ordenes/editar/{id}(id=${o.idOrden})}" class="btn btn--text btn--sm" th:if="${esAdmin}">
                                                 <span class="material-symbols-outlined icon--sm" aria-hidden="true">edit</span>
                                                 Editar
                                             </a>
                                             <a th:href="@{/ordenes/eliminar/{id}(id=${o.idOrden})}" 
                                                class="btn btn--text btn--sm btn--danger"
+                                               th:if="${esAdmin}"
                                                onclick="return confirm('¿Eliminar orden?');">
                                                 <span class="material-symbols-outlined icon--sm" aria-hidden="true">delete</span>
                                                 Eliminar
                                             </a>
                                             <a th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${o.idOrden}, estado='en_proceso')}" 
                                                class="btn btn--tonal btn--sm"
-                                               th:if="${o.pendiente}"
+                                               th:if="${esAdmin and o.pendiente}"
                                                title="Pasar a En Proceso"
                                                aria-label="Pasar a En Proceso"
                                                onclick="return confirm('¿Cambiar orden a En Proceso?');">
@@ -158,12 +167,19 @@
                                             </a>
                                             <a th:href="@{/ordenes/actualizar-estado/{id}/{estado}(id=${o.idOrden}, estado='completado')}" 
                                                class="btn btn--filled btn--sm"
-                                               th:if="${o.enProceso}"
+                                               th:if="${esAdmin and o.enProceso}"
                                                title="Marcar como completada"
                                                aria-label="Marcar como completada"
                                                onclick="return confirm('¿Marcar orden como completada?');">
                                                 <span class="material-symbols-outlined icon--sm" aria-hidden="true">check</span>
                                             </a>
+                                            <form th:if="${esRecepcion and o.completado}" th:action="@{/ordenes/entregar/{id}(id=${o.idOrden})}" method="post" style="display:inline;">
+                                                <button type="submit" class="btn btn--filled btn--sm"
+                                                        onclick="return confirm('¿Entregar el vehículo?');">
+                                                    <span class="material-symbols-outlined icon--sm" aria-hidden="true">local_shipping</span>
+                                                    Entregar
+                                                </button>
+                                            </form>
                                         </div>
                                     </td>
                                 </tr>

@@ -26,11 +26,37 @@ public class OrderController {
     private void verificarAutenticacion(HttpSession session) {
         if (session.getAttribute("usuario") == null) throw new RuntimeException("Usuario no autenticado");
     }
+
+    private Usuario usuarioSesion(HttpSession session) {
+        return (Usuario) session.getAttribute("usuario");
+    }
+
+    private boolean esAdminORecepcion(Usuario usuario) {
+        return usuario != null && (usuario.isAdministrador() || usuario.isRecepcionista());
+    }
+
+    private boolean tecnicoAsignado(Usuario usuario, OrdenServicio orden) {
+        return usuario != null && usuario.isTecnico()
+                && orden.getTecnicoAsignado() != null
+                && usuario.getIdUsuario().equals(orden.getTecnicoAsignado().getIdUsuario());
+    }
+
+    private boolean puedeVerOrden(Usuario usuario, OrdenServicio orden) {
+        return usuario != null && (usuario.isAdministrador() || usuario.isRecepcionista()
+                || tecnicoAsignado(usuario, orden));
+    }
     
     @GetMapping 
     public String listarOrdenes(Model model, HttpSession session) {
         verificarAutenticacion(session);
+        Usuario usuario = usuarioSesion(session);
+        if (usuario != null && usuario.isTecnico()) {
+            return "redirect:/tecnico";
+        }
         model.addAttribute("ordenes", ordenService.listarTodas());
+        model.addAttribute("usuario", usuario);
+        model.addAttribute("esAdmin", usuario != null && usuario.isAdministrador());
+        model.addAttribute("esRecepcion", usuario != null && usuario.isRecepcionista());
         return "ordenes/listar";
     }
     
@@ -113,11 +139,21 @@ public class OrderController {
         }
         
         OrdenServicio orden = ordenesCliente.get(ordenesCliente.size() - 1);
+
+        if (!puedeVerOrden(usuarioSesion(session), orden)) {
+            return "redirect:/tecnico?error=OrdenNoAsignada";
+        }
         
         model.addAttribute("orden", orden);
         model.addAttribute("detalles", detalleServicioService.listarPorOrden(orden.getIdOrden()));
         model.addAttribute("todasOrdenesCliente", ordenesCliente);
         model.addAttribute("cliente", cliente);
+
+        Usuario usuario = usuarioSesion(session);
+        model.addAttribute("usuario", usuario);
+        model.addAttribute("esAdmin", usuario != null && usuario.isAdministrador());
+        model.addAttribute("esRecepcion", usuario != null && usuario.isRecepcionista());
+        model.addAttribute("esTecnico", usuario != null && usuario.isTecnico());
         
         return "ordenes/detalle";
     }
@@ -127,6 +163,10 @@ public class OrderController {
         verificarAutenticacion(session);
         OrdenServicio orden = ordenService.obtenerPorId(id);
         if (orden == null) return "redirect:/ordenes?error=No existe orden #" + id;
+
+        if (!puedeVerOrden(usuarioSesion(session), orden)) {
+            return "redirect:/tecnico?error=OrdenNoAsignada";
+        }
         
         if (orden.getCliente() != null) {
             List<OrdenServicio> ordenesCliente = ordenService.listarPorCliente(orden.getCliente().getIdCliente());
@@ -135,6 +175,12 @@ public class OrderController {
         
         model.addAttribute("orden", orden);
         model.addAttribute("detalles", detalleServicioService.listarPorOrden(id));
+
+        Usuario usuario = usuarioSesion(session);
+        model.addAttribute("usuario", usuario);
+        model.addAttribute("esAdmin", usuario != null && usuario.isAdministrador());
+        model.addAttribute("esRecepcion", usuario != null && usuario.isRecepcionista());
+        model.addAttribute("esTecnico", usuario != null && usuario.isTecnico());
         return "ordenes/detalle";
     }
     
@@ -148,18 +194,134 @@ public class OrderController {
                                    @PathVariable OrdenServicio.EstadoOrden estado, 
                                    HttpSession session) {
         verificarAutenticacion(session);
+        Usuario usuario = usuarioSesion(session);
+        if (usuario == null || !usuario.isAdministrador()) {
+            return "redirect:/auth/acceso-denegado";
+        }
         ordenService.actualizarEstado(id, estado);
         return "redirect:/ordenes/id/" + id;
+    }
+
+    /** Recepción entrega el vehículo al cliente. */
+    @PostMapping("/entregar/{id}")
+    public String entregarVehiculo(@PathVariable Integer id, HttpSession session,
+                                   RedirectAttributes redirectAttributes) {
+        Usuario usuario = usuarioSesion(session);
+        if (!esAdminORecepcion(usuario)) {
+            return "redirect:/auth/acceso-denegado";
+        }
+
+        OrdenServicio orden = ordenService.obtenerPorId(id);
+        if (orden == null) {
+            redirectAttributes.addFlashAttribute("error", "La orden #" + id + " no existe");
+            return "redirect:/recepcion/entrega";
+        }
+
+        ordenService.actualizarEstado(id, OrdenServicio.EstadoOrden.entregado);
+        redirectAttributes.addFlashAttribute("success",
+                "Vehículo de la orden #" + id + " entregado al cliente");
+        return "redirect:/recepcion/entrega";
+    }
+
+    /** Formulario de diagnóstico para el técnico asignado (o administrador). */
+    @GetMapping("/diagnostico/{id}")
+    public String mostrarDiagnostico(@PathVariable Integer id, Model model, HttpSession session,
+                                     RedirectAttributes redirectAttributes) {
+        Usuario usuario = usuarioSesion(session);
+        OrdenServicio orden = ordenService.obtenerPorId(id);
+
+        if (orden == null) {
+            redirectAttributes.addFlashAttribute("error", "La orden #" + id + " no existe");
+            return "redirect:/tecnico";
+        }
+        if (!puedeVerOrden(usuario, orden)) {
+            redirectAttributes.addFlashAttribute("error", "Esta orden no está asignada a usted");
+            return "redirect:/tecnico";
+        }
+
+        model.addAttribute("orden", orden);
+        model.addAttribute("usuario", usuario);
+        model.addAttribute("esAdmin", usuario != null && usuario.isAdministrador());
+        model.addAttribute("estados", List.of(
+                OrdenServicio.EstadoOrden.pendiente,
+                OrdenServicio.EstadoOrden.en_proceso,
+                OrdenServicio.EstadoOrden.completado));
+        return "ordenes/diagnostico";
+    }
+
+    @PostMapping("/diagnostico/{id}")
+    public String guardarDiagnostico(@PathVariable Integer id,
+                                     @RequestParam(required = false) String diagnostico,
+                                     @RequestParam(required = false) OrdenServicio.EstadoOrden estado,
+                                     HttpSession session, RedirectAttributes redirectAttributes) {
+        Usuario usuario = usuarioSesion(session);
+        OrdenServicio orden = ordenService.obtenerPorId(id);
+
+        if (orden == null) {
+            redirectAttributes.addFlashAttribute("error", "La orden #" + id + " no existe");
+            return "redirect:/tecnico";
+        }
+        if (!puedeVerOrden(usuario, orden)) {
+            redirectAttributes.addFlashAttribute("error", "Esta orden no está asignada a usted");
+            return "redirect:/tecnico";
+        }
+        if (orden.isEntregado()) {
+            redirectAttributes.addFlashAttribute("error", "La orden ya fue entregada y no admite cambios");
+            return "redirect:/tecnico";
+        }
+
+        ordenService.actualizarDiagnostico(id, diagnostico);
+        if (estado != null && estado != OrdenServicio.EstadoOrden.entregado) {
+            ordenService.actualizarEstado(id, estado);
+        }
+
+        redirectAttributes.addFlashAttribute("success", "Diagnóstico actualizado");
+        if (usuario != null && usuario.isTecnico()) {
+            return "redirect:/tecnico";
+        }
+        return "redirect:/ordenes/id/" + id;
+    }
+
+    /** El técnico marca el avance de una orden asignada. */
+    @PostMapping("/avance/{id}")
+    public String marcarAvance(@PathVariable Integer id,
+                               @RequestParam OrdenServicio.EstadoOrden estado,
+                               HttpSession session, RedirectAttributes redirectAttributes) {
+        Usuario usuario = usuarioSesion(session);
+        OrdenServicio orden = ordenService.obtenerPorId(id);
+
+        if (orden == null) {
+            redirectAttributes.addFlashAttribute("error", "La orden #" + id + " no existe");
+            return "redirect:/tecnico";
+        }
+        if (!puedeVerOrden(usuario, orden)) {
+            redirectAttributes.addFlashAttribute("error", "Esta orden no está asignada a usted");
+            return "redirect:/tecnico";
+        }
+        if (estado != OrdenServicio.EstadoOrden.en_proceso
+                && estado != OrdenServicio.EstadoOrden.completado) {
+            redirectAttributes.addFlashAttribute("error", "Estado de avance no permitido");
+            return "redirect:/tecnico";
+        }
+        if (orden.isEntregado()) {
+            redirectAttributes.addFlashAttribute("error", "La orden ya fue entregada y no admite cambios");
+            return "redirect:/tecnico";
+        }
+
+        ordenService.actualizarEstado(id, estado);
+        redirectAttributes.addFlashAttribute("success",
+                estado == OrdenServicio.EstadoOrden.completado
+                        ? "Orden #" + id + " marcada como completada"
+                        : "Orden #" + id + " puesta en progreso");
+        return "redirect:/tecnico";
     }
     
     @GetMapping("/tecnico") 
     public String ordenesTecnico(Model model, HttpSession session) {
         verificarAutenticacion(session);
-        Usuario usuario = (Usuario) session.getAttribute("usuario");
-        if (usuario == null || !usuario.isTecnico()) return "redirect:/auth/login";
-        List<OrdenServicio> ordenesAsignadas = ordenService.listarPorTecnico(usuario.getIdUsuario());
-        model.addAttribute("ordenes", ordenesAsignadas);
-        return "ordenes/tecnico";
+        Usuario usuario = usuarioSesion(session);
+        if (usuario == null || !usuario.isTecnico()) return "redirect:/ordenes";
+        return "redirect:/tecnico";
     }
 
     @GetMapping("/editar/{id}")

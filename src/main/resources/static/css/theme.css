@@ -1541,6 +1541,10 @@ img {
 .mb-5 { margin-bottom: var(--space-5); }
 .hide { display: none; }
 
+/* Variantes de rejilla para paneles con 3 tarjetas */
+.kpi-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quick-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 /* --------------------------------------------------------------------------
    17. Responsive
    -------------------------------------------------------------------------- */

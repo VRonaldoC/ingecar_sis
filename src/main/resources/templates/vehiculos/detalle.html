@@ -25,27 +25,35 @@
                 </label>
             </div>
             <nav class="drawer__nav">
-                <a href="/" class="nav-item">
+                <a th:href="${session.usuario != null and session.usuario.tecnico} ? '/tecnico' : (${session.usuario != null and session.usuario.recepcionista} ? '/recepcion' : '/')" class="nav-item">
                     <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
                     <span class="nav-item__label">Inicio</span>
                 </a>
-                <a href="/clientes" class="nav-item is-active">
+                <a href="/clientes" class="nav-item is-active" th:if="${session.usuario == null or !session.usuario.tecnico}">
                     <span class="material-symbols-outlined" aria-hidden="true">group</span>
                     <span class="nav-item__label">Clientes</span>
                 </a>
-                <a href="/ordenes" class="nav-item">
+                <a href="/ordenes" class="nav-item" th:if="${session.usuario == null or !session.usuario.tecnico}">
                     <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
                     <span class="nav-item__label">Órdenes</span>
                 </a>
-                <a href="/catalogos" class="nav-item">
+                <a href="/recepcion/entrega" class="nav-item" th:if="${session.usuario != null and session.usuario.recepcionista}">
+                    <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                    <span class="nav-item__label">Entrega</span>
+                </a>
+                <a href="/tecnico/ordenes" class="nav-item" th:if="${session.usuario != null and session.usuario.tecnico}">
+                    <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                    <span class="nav-item__label">Mis Órdenes</span>
+                </a>
+                <a href="/catalogos" class="nav-item" th:if="${session.usuario == null or session.usuario.administrador}">
                     <span class="material-symbols-outlined" aria-hidden="true">handyman</span>
                     <span class="nav-item__label">Servicios</span>
                 </a>
-                <a href="/reportes" class="nav-item">
+                <a href="/reportes" class="nav-item" th:if="${session.usuario == null or session.usuario.administrador}">
                     <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
                     <span class="nav-item__label">Reportes</span>
                 </a>
-                <a href="/usuarios" class="nav-item">
+                <a href="/usuarios" class="nav-item" th:if="${session.usuario == null or session.usuario.administrador}">
                     <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
                     <span class="nav-item__label">Usuarios</span>
                 </a>

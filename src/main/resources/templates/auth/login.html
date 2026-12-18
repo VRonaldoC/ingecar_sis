@@ -39,7 +39,7 @@
                         <label class="field__label" for="nombreUsuario">Usuario</label>
                     </div>
                     <div class="field">
-                        <input class="field__input" type="password" id="loginPassword" name="contraseña" placeholder=" " autocomplete="current-password" required>
+                        <input class="field__input" type="password" id="loginPassword" name="password" placeholder=" " autocomplete="current-password" required>
                         <label class="field__label" for="loginPassword">Contraseña</label>
                     </div>
                     <button type="submit" class="btn btn--filled">
@@ -51,6 +51,16 @@
                 <div th:if="${error}" class="alert alert--error mt-4" role="alert">
                     <span class="material-symbols-outlined" aria-hidden="true">error</span>
                     <span>[[${error}]]</span>
+                </div>
+
+                <div th:if="${param.error != null}" class="alert alert--error mt-4" role="alert">
+                    <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                    <span>Credenciales incorrectas o usuario inactivo</span>
+                </div>
+
+                <div th:if="${param.logout != null}" class="alert alert--success mt-4" role="status">
+                    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                    <span>Sesión cerrada correctamente</span>
                 </div>
 
                 <p class="auth-links">¿Eres cliente? <a href="/consulta">Consulta el estado de tu vehículo aquí</a></p>

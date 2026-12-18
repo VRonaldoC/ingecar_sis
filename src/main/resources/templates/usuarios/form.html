@@ -142,7 +142,7 @@
                                 <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
                                 Rol del Usuario
                             </h3>
-                            <div class="form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
                                 <label class="role-card" th:classappend="${usuario.rol == 'administrador'} ? 'selected' : ''">
                                     <input type="radio" th:field="*{rol}" value="administrador" hidden>
                                     <span class="material-symbols-outlined icon--lg" aria-hidden="true">shield_person</span>
@@ -162,6 +162,13 @@
                                     <span class="material-symbols-outlined icon--lg" aria-hidden="true">support_agent</span>
                                     <span class="role-name">Recepcionista</span>
                                     <small>Clientes y citas</small>
+                                </label>
+
+                                <label class="role-card" th:classappend="${usuario.rol == 'cliente'} ? 'selected' : ''">
+                                    <input type="radio" th:field="*{rol}" value="cliente" hidden>
+                                    <span class="material-symbols-outlined icon--lg" aria-hidden="true">person</span>
+                                    <span class="role-name">Cliente</span>
+                                    <small>Consulta y factura</small>
                                 </label>
                             </div>
                         </div>

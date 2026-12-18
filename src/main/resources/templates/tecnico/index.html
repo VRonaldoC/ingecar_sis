@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel Técnico - INGECAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+    <div class="app">
+        <aside class="drawer" aria-label="Navegación principal">
+            <div class="drawer__brand">
+                <span class="brand-mark material-symbols-outlined" aria-hidden="true">directions_car</span>
+                <span class="brand-text">
+                    <strong>INGECAR</strong>
+                    <small>Taller · Técnico</small>
+                </span>
+                <label class="drawer__close icon-btn" for="nav-toggle" aria-label="Cerrar menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </label>
+            </div>
+            <nav class="drawer__nav">
+                <a href="/tecnico" class="nav-item is-active">
+                    <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
+                    <span class="nav-item__label">Inicio</span>
+                </a>
+                <a href="/tecnico/ordenes" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                    <span class="nav-item__label">Mis Órdenes</span>
+                </a>
+            </nav>
+            <div class="drawer__footer">
+                <div class="drawer__user">
+                    <span class="avatar material-symbols-outlined" aria-hidden="true">engineering</span>
+                    <div class="drawer__user-info">
+                        <strong th:text="${usuario != null ? usuario.nombreCompleto : 'Técnico'}">Técnico</strong>
+                        <span th:text="${usuario != null ? usuario.rol : 'tecnico'}">tecnico</span>
+                    </div>
+                </div>
+                <a href="/auth/logout" class="nav-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                    <span class="nav-item__label">Salir</span>
+                </a>
+                <p class="drawer__caption">Quenaya, Puno · 921230909</p>
+            </div>
+        </aside>
+
+        <div class="content-area">
+            <header class="app-bar">
+                <label class="icon-btn" for="nav-toggle" aria-label="Abrir menú">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </label>
+                <span class="app-bar__title">INGECAR · Técnico</span>
+            </header>
+
+            <main class="content">
+                <div class="page-head">
+                    <div class="page-head__title">
+                        <h1>Panel Técnico</h1>
+                        <p class="page-head__sub">Órdenes asignadas, diagnóstico y avance del trabajo</p>
+                    </div>
+                    <div class="page-head__actions">
+                        <a href="/tecnico/ordenes" class="btn btn--outlined">
+                            <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                            Ver Mis Órdenes
+                        </a>
+                    </div>
+                </div>
+
+                <div th:if="${success}" class="alert alert--success" role="status">
+                    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                    <span>[[${success}]]</span>
+                </div>
+                <div th:if="${error}" class="alert alert--error" role="alert">
+                    <span class="material-symbols-outlined" aria-hidden="true">error</span>
+                    <span>[[${error}]]</span>
+                </div>
+
+                <div class="kpi-grid kpi-grid--3">
+                    <section class="kpi">
+                        <div class="kpi__top">
+                            <span class="kpi__icon"><span class="material-symbols-outlined" aria-hidden="true">assignment</span></span>
+                        </div>
+                        <div class="kpi__value">[[${asignadas}]]</div>
+                        <div class="kpi__label">Órdenes asignadas</div>
+                        <p class="text-muted">Activas en el taller</p>
+                    </section>
+
+                    <section class="kpi">
+                        <div class="kpi__top">
+                            <span class="kpi__icon"><span class="material-symbols-outlined" aria-hidden="true">stethoscope</span></span>
+                        </div>
+                        <div class="kpi__value">[[${enDiagnostico}]]</div>
+                        <div class="kpi__label">En diagnóstico</div>
+                        <p class="text-muted">Pendientes de iniciar</p>
+                    </section>
+
+                    <section class="kpi">
+                        <div class="kpi__top">
+                            <span class="kpi__icon"><span class="material-symbols-outlined" aria-hidden="true">build</span></span>
+                        </div>
+                        <div class="kpi__value">[[${enProgreso}]]</div>
+                        <div class="kpi__label">En progreso</div>
+                        <p class="text-muted">Trabajo en curso</p>
+                    </section>
+                </div>
+
+                <section class="section" id="mis-ordenes">
+                    <div class="row row--between row--wrap mb-4">
+                        <h2 class="section__title" style="margin: 0;">
+                            <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                            Órdenes asignadas
+                        </h2>
+                        <a href="/tecnico/ordenes" class="btn btn--text">
+                            Ver todas
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    </div>
+
+                    <div class="table-card">
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Orden</th>
+                                        <th>Placa</th>
+                                        <th>Cliente</th>
+                                        <th>Diagnóstico</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="o : ${ordenes}">
+                                        <td>#[[${o.idOrden}]]</td>
+                                        <td>
+                                            <span th:if="${o.vehiculo != null}" class="plate-chip">[[${o.vehiculo.placa}]]</span>
+                                            <span th:unless="${o.vehiculo != null}" class="text-muted">-</span>
+                                        </td>
+                                        <td>
+                                            <div class="cell-stack">
+                                                <strong th:text="${o.cliente != null ? o.cliente.nombreCompleto : '-'}">-</strong>
+                                                <small th:text="${o.vehiculo != null ? o.vehiculo.marca + ' ' + o.vehiculo.modelo : ''}"></small>
+                                            </div>
+                                        </td>
+                                        <td style="max-width: 260px;">
+                                            <span th:if="${o.diagnostico != null and !o.diagnostico.isBlank()}" th:text="${#strings.abbreviate(o.diagnostico, 60)}">-</span>
+                                            <span th:unless="${o.diagnostico != null and !o.diagnostico.isBlank()}" class="text-muted">Sin diagnóstico</span>
+                                        </td>
+                                        <td>
+                                            <span class="status" th:classappend="${'status-' + #strings.replace(#strings.toLowerCase(o.estado.name()), 'en_proceso', 'proceso')}" th:switch="${o.estado.name()}">
+                                                <span th:case="'pendiente'"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> Pendiente</span>
+                                                <span th:case="'en_proceso'"><span class="material-symbols-outlined" aria-hidden="true">build</span> En proceso</span>
+                                                <span th:case="'completado'"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span> Completado</span>
+                                                <span th:case="'entregado'"><span class="material-symbols-outlined" aria-hidden="true">done_all</span> Entregado</span>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="row-actions">
+                                                <a th:href="@{/ordenes/diagnostico/{id}(id=${o.idOrden})}" class="btn btn--text btn--sm">
+                                                    <span class="material-symbols-outlined icon--sm" aria-hidden="true">stethoscope</span>
+                                                    Diagnóstico
+                                                </a>
+                                                <form th:if="${!o.completado and !o.entregado}"
+                                                      th:action="@{/ordenes/avance/{id}(id=${o.idOrden})}" method="post"
+                                                      style="display:inline;">
+                                                    <input type="hidden" name="estado" th:value="${o.pendiente ? 'en_proceso' : 'completado'}">
+                                                    <button type="submit" class="btn btn--tonal btn--sm"
+                                                            th:title="${o.pendiente ? 'Iniciar trabajo' : 'Marcar como completado'}"
+                                                            onclick="return confirm('¿Registrar este avance?');">
+                                                        <span class="material-symbols-outlined icon--sm" aria-hidden="true" th:text="${o.pendiente ? 'play_arrow' : 'check'}">play_arrow</span>
+                                                        <span th:text="${o.pendiente ? 'Iniciar' : 'Completar'}">Iniciar</span>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr th:if="${ordenes.empty}">
+                                        <td colspan="6">
+                                            <div class="empty">
+                                                <span class="material-symbols-outlined" aria-hidden="true">engineering</span>
+                                                <h3>No tiene órdenes asignadas</h3>
+                                                <p>Cuando recepción le asigne una orden aparecerá en este panel.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

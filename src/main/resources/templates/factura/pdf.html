@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Factura INGECAR</title>
+    <style type="text/css">
+        @page { size: A4; margin: 16mm 14mm; }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 9.5pt;
+            line-height: 1.35;
+            color: #1a1c1e;
+            margin: 0;
+        }
+
+        h1, h2, h3, p { margin: 0; }
+
+        .company-name {
+            font-size: 14pt;
+            font-weight: bold;
+            letter-spacing: 0.4pt;
+            color: #1565C0;
+        }
+
+        .company-sub {
+            font-size: 9pt;
+            color: #434653;
+            margin-top: 2px;
+        }
+
+        .company-meta {
+            font-size: 8pt;
+            color: #434653;
+            margin-top: 6px;
+        }
+
+        .doc-type {
+            font-size: 11pt;
+            font-weight: bold;
+            letter-spacing: 0.6pt;
+            color: #1565C0;
+        }
+
+        .doc-number {
+            font-size: 13pt;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+
+        .doc-meta {
+            font-size: 8pt;
+            color: #434653;
+            margin-top: 4px;
+        }
+
+        .rule {
+            border-top: 1.5px solid #1565C0;
+            margin: 10px 0 12px;
+        }
+
+        .section-title {
+            font-size: 9pt;
+            font-weight: bold;
+            letter-spacing: 0.5pt;
+            text-transform: uppercase;
+            color: #1565C0;
+            margin: 12px 0 5px;
+        }
+
+        table { border-collapse: collapse; width: 100%; }
+
+        table.data th {
+            text-align: left;
+            font-size: 7.5pt;
+            text-transform: uppercase;
+            letter-spacing: 0.4pt;
+            color: #434653;
+            padding: 5px 6px;
+            border-bottom: 1px solid #c3c6d5;
+            background-color: #f1f4f6;
+        }
+
+        table.data td {
+            padding: 5px 6px;
+            border-bottom: 1px solid #dfe2f1;
+            vertical-align: top;
+        }
+
+        table.data tr.total-row td {
+            font-weight: bold;
+            background-color: #f1f4f6;
+            border-top: 1px solid #737784;
+        }
+
+        .num { text-align: right; font-family: monospace; }
+        .plate { font-family: monospace; font-weight: bold; letter-spacing: 1pt; }
+        .muted { color: #434653; }
+
+        .cost-table { width: 260px; margin-left: auto; margin-top: 8px; }
+        .cost-table td { padding: 3px 6px; }
+        .cost-table .label { color: #434653; }
+        .cost-table .amount { text-align: right; font-family: monospace; }
+        .cost-table .total {
+            font-weight: bold;
+            font-size: 11pt;
+            border-top: 1px solid #737784;
+            padding-top: 5px;
+        }
+
+        .footer {
+            margin-top: 18px;
+            padding-top: 8px;
+            border-top: 1px solid #c3c6d5;
+            font-size: 7.5pt;
+            color: #434653;
+        }
+
+        .note {
+            margin-top: 8px;
+            padding: 6px 8px;
+            background-color: #f1f4f6;
+            font-size: 8pt;
+            color: #434653;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <table>
+        <tr>
+            <td style="width: 62%; vertical-align: top;">
+                <div class="company-name">TALLER MECATRÓNICA INGECAR</div>
+                <div class="company-sub">Especialistas Automotrices · Quenaya, Puno</div>
+                <div class="company-meta">
+                    Av. Huancane, Juliaca - Puno, Perú<br />
+                    RUC 20609924871 · Tel. 921230909<br />
+                    ingecar@gmail.com
+                </div>
+            </td>
+            <td style="width: 38%; vertical-align: top; text-align: right;">
+                <div class="doc-type">FACTURA DE SERVICIO</div>
+                <div class="doc-number">Orden #<span th:text="${orden.idOrden}">0</span></div>
+                <div class="doc-meta">
+                    Emitida: <span th:text="${orden.fechaIngreso != null ? #temporals.format(orden.fechaIngreso, 'dd/MM/yyyy HH:mm') : '-'}">-</span><br />
+                    Estado: <span th:text="${orden.estado != null ? #strings.capitalize(#strings.replace(orden.estado.name(), '_', ' ')) : '-'}">-</span>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="rule"></div>
+
+    <!-- Cliente -->
+    <div class="section-title">Datos del Cliente</div>
+    <table class="data">
+        <tr>
+            <th style="width: 18%;">DNI</th>
+            <th style="width: 40%;">Nombre completo</th>
+            <th style="width: 20%;">Teléfono</th>
+            <th style="width: 22%;">Email</th>
+        </tr>
+        <tr>
+            <td th:text="${orden.cliente != null ? orden.cliente.dni : '-'}">-</td>
+            <td th:text="${orden.cliente != null ? orden.cliente.nombreCompleto : '-'}">-</td>
+            <td th:text="${orden.cliente != null ? orden.cliente.telefono : '-'}">-</td>
+            <td th:text="${orden.cliente != null ? orden.cliente.email : '-'}">-</td>
+        </tr>
+        <tr>
+            <th>Dirección</th>
+            <td colspan="3" th:text="${orden.cliente != null ? orden.cliente.direccion : '-'}">-</td>
+        </tr>
+    </table>
+
+    <!-- Vehículo -->
+    <div class="section-title">Datos del Vehículo</div>
+    <table class="data">
+        <tr>
+            <th style="width: 18%;">Placa</th>
+            <th style="width: 25%;">Marca</th>
+            <th style="width: 25%;">Modelo</th>
+            <th style="width: 10%;">Año</th>
+            <th style="width: 12%;">Color</th>
+            <th style="width: 10%;">Km</th>
+        </tr>
+        <tr>
+            <td class="plate" th:text="${orden.vehiculo != null ? orden.vehiculo.placa : '-'}">-</td>
+            <td th:text="${orden.vehiculo != null ? orden.vehiculo.marca : '-'}">-</td>
+            <td th:text="${orden.vehiculo != null ? orden.vehiculo.modelo : '-'}">-</td>
+            <td th:text="${orden.vehiculo != null ? orden.vehiculo.anio : '-'}">-</td>
+            <td th:text="${orden.vehiculo != null ? orden.vehiculo.color : '-'}">-</td>
+            <td th:text="${orden.vehiculo != null ? orden.vehiculo.kilometraje : '-'}">-</td>
+        </tr>
+    </table>
+
+    <!-- Personal -->
+    <div class="section-title">Personal a Cargo</div>
+    <table class="data">
+        <tr>
+            <th style="width: 25%;">Responsable</th>
+            <th>Nombre</th>
+        </tr>
+        <tr>
+            <td>Recepción</td>
+            <td th:text="${orden.usuarioRecepcion != null ? orden.usuarioRecepcion.nombreCompleto : 'No asignado'}">No asignado</td>
+        </tr>
+        <tr>
+            <td>Técnico</td>
+            <td th:text="${orden.tecnicoAsignado != null ? orden.tecnicoAsignado.nombreCompleto : 'No asignado'}">No asignado</td>
+        </tr>
+    </table>
+
+    <!-- Servicios -->
+    <div class="section-title">Servicios Realizados</div>
+    <table class="data" th:if="${detalles != null and !detalles.isEmpty()}">
+        <tr>
+            <th style="width: 6%;">#</th>
+            <th style="width: 28%;">Servicio</th>
+            <th style="width: 34%;">Descripción</th>
+            <th style="width: 8%;">Cant.</th>
+            <th style="width: 12%;" class="num">P. Unit.</th>
+            <th style="width: 12%;" class="num">Subtotal</th>
+        </tr>
+        <tr th:each="d, stat : ${detalles}">
+            <td th:text="${stat.count}">1</td>
+            <td th:text="${d.servicio != null ? d.servicio.nombreServicio : '-'}">-</td>
+            <td th:text="${d.servicio != null ? d.servicio.descripcion : '-'}">-</td>
+            <td th:text="${d.cantidad}">1</td>
+            <td class="num" th:text="${'S/ ' + #numbers.formatDecimal(d.precioUnitario != null ? d.precioUnitario : 0, 1, 2)}">S/ 0.00</td>
+            <td class="num" th:text="${'S/ ' + #numbers.formatDecimal(d.subtotal != null ? d.subtotal : 0, 1, 2)}">S/ 0.00</td>
+        </tr>
+    </table>
+    <table class="data" th:if="${detalles == null or detalles.isEmpty()}">
+        <tr>
+            <td class="muted">No se registraron servicios detallados para esta orden.</td>
+        </tr>
+    </table>
+
+    <!-- Totales -->
+    <table class="cost-table">
+        <tr>
+            <td class="label">Subtotal</td>
+            <td class="amount" th:text="${'S/ ' + #numbers.formatDecimal(subtotal, 1, 2)}">S/ 0.00</td>
+        </tr>
+        <tr>
+            <td class="label">IGV (18%)</td>
+            <td class="amount" th:text="${'S/ ' + #numbers.formatDecimal(igv, 1, 2)}">S/ 0.00</td>
+        </tr>
+        <tr>
+            <td class="total">TOTAL A PAGAR</td>
+            <td class="total amount" th:text="${'S/ ' + #numbers.formatDecimal(total, 1, 2)}">S/ 0.00</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        Precios expresados en soles (S/). El diagnóstico puede variar según la complejidad del servicio.
+        Garantía de 90 días en mano de obra y repuestos instalados.
+    </div>
+
+    <div class="footer">
+        Taller Mecatrónica INGECAR · Av. Huancane, Juliaca - Puno · RUC 20609924871 · Tel. 921230909<br />
+        Horario de atención: Martes a Sábado, 8:00 AM - 6:00 PM. Documento generado electrónicamente.
+    </div>
+
+</body>
+</html>

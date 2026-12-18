@@ -25,6 +25,17 @@ public class HomeController {
         if (usuario == null) {
             return "redirect:/auth/login";
         }
+
+        // Cada rol aterriza en su propio panel
+        if (usuario.isRecepcionista()) {
+            return "redirect:/recepcion";
+        }
+        if (usuario.isTecnico()) {
+            return "redirect:/tecnico";
+        }
+        if (usuario.isCliente()) {
+            return "redirect:/consulta";
+        }
         
         model.addAttribute("totalClientes", clienteService.contarClientes());
         model.addAttribute("ordenesPendientes", ordenService.contarPorEstado(com.ingecar.entity.OrdenServicio.EstadoOrden.pendiente));

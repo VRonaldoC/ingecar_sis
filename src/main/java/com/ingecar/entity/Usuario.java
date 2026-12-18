@@ -37,7 +37,7 @@ public class Usuario {
     @Column(name = "fecha_creacion")
     private LocalDateTime fechaCreacion;
     
-    public enum Rol { administrador, tecnico, recepcionista }
+    public enum Rol { administrador, tecnico, recepcionista, cliente }
     public enum Estado { activo, inactivo }
     
     public Usuario() {
@@ -131,5 +131,9 @@ public class Usuario {
 
     public boolean isRecepcionista() { 
         return this.rol == Rol.recepcionista; 
+    }
+
+    public boolean isCliente() {
+        return this.rol == Rol.cliente;
     }
 }

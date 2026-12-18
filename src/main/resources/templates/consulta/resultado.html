@@ -19,7 +19,8 @@
             </span>
             <span class="row">
                 <a href="/consulta" class="btn btn--text">Volver</a>
-                <a href="/auth/login" class="btn btn--text">Inicio Sistema</a>
+                <a th:href="${usuario != null ? '/' : '/auth/login'}" class="btn btn--text"
+                   th:text="${usuario != null} ? 'Mi panel' : 'Inicio Sistema'">Inicio Sistema</a>
             </span>
         </header>
 
@@ -80,7 +81,7 @@
                         <span class="material-symbols-outlined icon--sm" aria-hidden="true">badge</span>
                         Información del Cliente
                     </h2>
-                    <div class="table-wrap">
+                    <div class="table-wrap" th:if="${usuario != null}">
                         <table class="doc__table">
                             <thead>
                                 <tr>
@@ -106,6 +107,10 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                    <div class="doc__note" th:unless="${usuario != null}">
+                        <span class="material-symbols-outlined icon--sm" aria-hidden="true">lock</span>
+                        Los datos personales del cliente se muestran solo al personal autorizado.
                     </div>
                 </section>
 
@@ -236,9 +241,9 @@
                         Resumen de Costos
                     </h2>
                     <div class="cost-summary">
-                        <div class="cost-row" th:if="${orden?.subtotal != null}">
+                        <div class="cost-row" th:if="${orden?.costoTotal != null}">
                             <span>Subtotal</span>
-                            <span class="money">S/ [[${#numbers.formatDecimal(orden.subtotal, 1, 2)}]]</span>
+                            <span class="money">S/ [[${#numbers.formatDecimal(orden.costoTotal, 1, 2)}]]</span>
                         </div>
                         <div class="cost-row cost-row--total">
                             <span>TOTAL ESTIMADO</span>
@@ -274,11 +279,25 @@
                 </section>
 
                 <div class="doc-actions" style="padding: 0 24px 24px;">
-                    <button type="button" onclick="window.print()" class="btn btn--filled print-btn">
+                    <a th:if="${usuario != null and (usuario.administrador or usuario.cliente)}"
+                       th:href="@{/factura/pdf/{id}(id=${orden.idOrden})}" class="btn btn--filled">
+                        <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+                        Descargar Factura PDF
+                    </a>
+                    <a th:if="${usuario == null}" href="/auth/login" class="btn btn--outlined">
+                        <span class="material-symbols-outlined" aria-hidden="true">login</span>
+                        Iniciar sesión para la factura
+                    </a>
+                    <span th:if="${usuario != null and !usuario.administrador and !usuario.cliente}"
+                          class="chip chip--neutral">
+                        <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                        Factura disponible para el cliente
+                    </span>
+                    <button type="button" onclick="window.print()" class="btn btn--tonal print-btn">
                         <span class="material-symbols-outlined" aria-hidden="true">print</span>
                         Imprimir Factura
                     </button>
-                    <a href="/consulta/estado" class="btn btn--tonal">
+                    <a href="/consulta/estado" class="btn btn--text">
                         <span class="material-symbols-outlined" aria-hidden="true">search</span>
                         Nueva Consulta
                     </a>

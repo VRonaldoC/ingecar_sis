@@ -17,7 +17,11 @@
                 <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
                 INGECAR
             </span>
-            <a href="/auth/login" class="btn btn--text">Acceso Personal</a>
+            <span class="row">
+                <a th:href="${usuario != null ? '/' : '/auth/login'}" class="btn btn--text"
+                   th:text="${usuario != null} ? 'Mi panel' : 'Acceso Personal'">Acceso Personal</a>
+                <a th:if="${usuario != null}" href="/auth/logout" class="btn btn--text">Salir</a>
+            </span>
         </header>
 
         <main class="public__main">
