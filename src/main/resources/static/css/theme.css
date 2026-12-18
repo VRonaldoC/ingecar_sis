@@ -1702,13 +1702,16 @@ img {
    -------------------------------------------------------------------------- */
 @media print {
     @page {
-        margin: 14mm;
+        size: A4;
+        margin: 8mm;
     }
 
+    html,
     body {
-        background: #fff;
+        background: #fff !important;
         color: #000;
-        font-size: 12px;
+        font-size: 9px;
+        line-height: 1.2;
     }
 
     .drawer,
@@ -1726,19 +1729,83 @@ img {
         max-width: none;
     }
 
+    .public {
+        min-height: 0;
+        background: #fff;
+    }
+
+    .public__main {
+        display: block;
+    }
+
     .doc {
         max-width: none;
         border: 0;
         border-radius: 0;
+        overflow: visible;
+        font-size: 9px;
+    }
+
+    .doc__header {
+        padding: 4px 8px 6px;
+        gap: 6px;
+        flex-wrap: nowrap;
+    }
+
+    .doc__company h1 {
+        font-size: 13px;
+        margin-bottom: 1px;
+    }
+
+    .doc__company p {
+        font-size: 8px;
+    }
+
+    .doc__company dl {
+        margin-top: 2px;
+        gap: 0 4px;
+        font-size: 8px;
+    }
+
+    .doc__meta {
+        gap: 1px;
+    }
+
+    .doc__number {
+        font-size: 12px;
+    }
+
+    .doc__dates {
+        font-size: 8px;
     }
 
     .doc__section {
+        padding: 3px 8px;
         break-inside: avoid;
+    }
+
+    .doc__section-title {
+        margin-bottom: 2px;
+        font-size: 8.5px;
+    }
+
+    .doc__table {
+        font-size: 8px;
     }
 
     .doc__table th,
     .doc__table td {
+        padding: 1px 3px;
         border-color: #999;
+    }
+
+    .doc__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px 8px;
+    }
+
+    .stack-1 {
+        gap: 0;
     }
 
     .chip,
@@ -1746,6 +1813,35 @@ img {
         border: 1px solid #000;
         background: none;
         color: #000;
+        padding: 0 4px;
+    }
+
+    .cost-summary {
+        gap: 1px;
+    }
+
+    .cost-row {
+        min-width: 180px;
+        font-size: 9px;
+    }
+
+    .cost-row--total {
+        font-size: 11px;
+        padding-top: 2px;
+    }
+
+    .cost-note {
+        margin-top: 2px;
+        font-size: 7.5px;
+    }
+
+    .doc__note {
+        padding: 2px 4px;
+        font-size: 8px;
+    }
+
+    .material-symbols-outlined {
+        font-size: 10px;
     }
 }
 
