@@ -163,6 +163,11 @@ class RolesIntegrationTest {
         mockMvc.perform(get("/clientes").session(session))
                 .andExpect(status().isOk());
 
+        mockMvc.perform(get("/reportes").session(session))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Órdenes por estado")))
+                .andExpect(content().string(containsString("Ingresos entregados")));
+
         Cliente cliente = crearCliente();
         Vehiculo vehiculo = crearVehiculo(cliente);
         OrdenServicio orden = crearOrden(vehiculo, null, OrdenServicio.EstadoOrden.en_proceso);

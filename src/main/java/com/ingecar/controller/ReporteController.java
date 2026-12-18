@@ -20,12 +20,41 @@ public class ReporteController {
     @GetMapping
     public String reportes(Model model, HttpSession session) {
         verificarAutenticacion(session);
+
+        long pendientes = ordenService.contarPorEstado(OrdenServicio.EstadoOrden.pendiente);
+        long enProceso = ordenService.contarPorEstado(OrdenServicio.EstadoOrden.en_proceso);
+        long completadas = ordenService.contarPorEstado(OrdenServicio.EstadoOrden.completado);
+        long entregadas = ordenService.contarPorEstado(OrdenServicio.EstadoOrden.entregado);
+        long total = pendientes + enProceso + completadas + entregadas;
+        long max = Math.max(Math.max(pendientes, enProceso), Math.max(completadas, entregadas));
+
+        List<OrdenServicio> todas = ordenService.listarTodas();
+        double ingresosEntregados = todas.stream()
+                .filter(o -> o.getEstado() == OrdenServicio.EstadoOrden.entregado)
+                .mapToDouble(o -> o.getCostoTotal() != null ? o.getCostoTotal() : 0)
+                .sum();
+        double montoEnTaller = todas.stream()
+                .filter(o -> o.getEstado() != OrdenServicio.EstadoOrden.entregado)
+                .mapToDouble(o -> o.getCostoTotal() != null ? o.getCostoTotal() : 0)
+                .sum();
+
         model.addAttribute("totalClientes", clienteService.contarClientes());
-        model.addAttribute("ordenesPendientes", ordenService.contarPorEstado(OrdenServicio.EstadoOrden.pendiente));
-        model.addAttribute("ordenesEnProceso", ordenService.contarPorEstado(OrdenServicio.EstadoOrden.en_proceso));
-        model.addAttribute("ordenesCompletadas", ordenService.contarPorEstado(OrdenServicio.EstadoOrden.completado));
-        model.addAttribute("ordenesEntregadas", ordenService.contarPorEstado(OrdenServicio.EstadoOrden.entregado));
+        model.addAttribute("ordenesPendientes", pendientes);
+        model.addAttribute("ordenesEnProceso", enProceso);
+        model.addAttribute("ordenesCompletadas", completadas);
+        model.addAttribute("ordenesEntregadas", entregadas);
+        model.addAttribute("totalOrdenes", total);
+        model.addAttribute("pctPendientes", porcentaje(pendientes, max));
+        model.addAttribute("pctEnProceso", porcentaje(enProceso, max));
+        model.addAttribute("pctCompletadas", porcentaje(completadas, max));
+        model.addAttribute("pctEntregadas", porcentaje(entregadas, max));
+        model.addAttribute("ingresosEntregados", ingresosEntregados);
+        model.addAttribute("montoEnTaller", montoEnTaller);
         return "reportes/index";
+    }
+
+    private int porcentaje(long valor, long max) {
+        return max <= 0 ? 0 : (int) Math.round(valor * 100.0 / max);
     }
     @GetMapping("/servicios")
     public String reporteServicios(

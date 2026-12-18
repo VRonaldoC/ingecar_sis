@@ -1541,9 +1541,61 @@ img {
 .mb-5 { margin-bottom: var(--space-5); }
 .hide { display: none; }
 
-/* Variantes de rejilla para paneles con 3 tarjetas */
+/* Variantes de rejilla para paneles con 2 o 3 tarjetas */
+.kpi-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .kpi-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .quick-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Gráficos de barras simples (sin dependencias) */
+.chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.chart__row {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.chart__label {
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.chart__track {
+    height: 12px;
+    border-radius: 999px;
+    background: var(--md-sys-color-surface-container-high);
+    overflow: hidden;
+}
+
+.chart__bar {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    border-radius: inherit;
+}
+
+.chart__bar--pending { background: var(--md-ext-warning); }
+.chart__bar--process { background: var(--md-sys-color-primary); }
+.chart__bar--done { background: var(--md-ext-success); }
+.chart__bar--delivered { background: var(--md-sys-color-outline); }
+
+.chart__value {
+    text-align: right;
+    font-family: var(--md-font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+    .chart__row {
+        grid-template-columns: 90px minmax(0, 1fr) 36px;
+    }
+}
 
 /* --------------------------------------------------------------------------
    17. Responsive
