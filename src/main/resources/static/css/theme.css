@@ -1744,6 +1744,11 @@ img {
 }
 
 @media (max-width: 600px) {
+    body {
+        font-size: 15px;
+        line-height: 22px;
+    }
+
     .content {
         padding: var(--space-3);
     }
@@ -1766,23 +1771,60 @@ img {
         height: 56px;
     }
 
+    .app-bar .icon-btn .material-symbols-outlined {
+        font-size: 26px;
+    }
+
     .icon-btn {
         width: 48px;
         height: 48px;
     }
 
+    .material-symbols-outlined {
+        font-size: 24px;
+    }
+
+    .icon--sm {
+        font-size: 20px;
+    }
+
     .nav-item {
-        min-height: 48px;
+        min-height: 52px;
+        font-size: 15px;
     }
 
     .btn {
-        height: 44px;
-        padding: 0 var(--space-4);
+        min-height: 48px;
+        height: auto;
+        padding: 10px var(--space-4);
+        font-size: 15px;
     }
 
     .btn--sm {
-        height: 36px;
-        padding: 0 10px;
+        min-height: 44px;
+        height: auto;
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    .btn--text {
+        padding: 8px 12px;
+    }
+
+    .chip {
+        height: 32px;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+
+    .search,
+    .select {
+        height: 48px;
+    }
+
+    .search input {
+        height: 46px;
+        font-size: 16px;
     }
 
     .page-head {
@@ -1793,6 +1835,14 @@ img {
     .page-head__title h1 {
         font-size: 22px;
         line-height: 28px;
+    }
+
+    .page-head__actions {
+        width: 100%;
+    }
+
+    .page-head__actions .btn {
+        flex: 1 1 auto;
     }
 
     .kpi {
@@ -1808,14 +1858,112 @@ img {
         padding: var(--space-4);
     }
 
-    .data-table th,
-    .data-table td {
-        padding: 10px 12px;
+    .quick-card p,
+    .kpi p,
+    .cost-note {
+        font-size: 13px;
     }
 
     .table-wrap {
         overscroll-behavior-x: contain;
         -webkit-overflow-scrolling: touch;
+    }
+
+    .table-wrap > .data-table {
+        min-width: 640px;
+    }
+
+    .table-card::before {
+        content: "Desliza para ver todas las columnas";
+        display: block;
+        padding: var(--space-2) var(--space-4) 0;
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 12px;
+    }
+
+    .data-table {
+        font-size: 14px;
+    }
+
+    .data-table th {
+        padding: 12px 16px;
+        font-size: 12px;
+    }
+
+    .data-table td {
+        padding: 14px 16px;
+    }
+
+    .row-actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: var(--space-2);
+    }
+
+    .table-card:has(.data-table--cards)::before {
+        display: none;
+    }
+
+    .table-card .data-table--cards {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .table-card .data-table--cards thead {
+        display: none;
+    }
+
+    .table-card .data-table--cards tbody,
+    .table-card .data-table--cards tr,
+    .table-card .data-table--cards td {
+        display: block;
+        width: auto;
+    }
+
+    .table-card .data-table--cards tr {
+        padding: var(--space-2) 0;
+        border-bottom: 8px solid var(--md-sys-color-surface-container-low);
+    }
+
+    .table-card .data-table--cards tr:last-child {
+        border-bottom: 0;
+    }
+
+    .table-card .data-table--cards td {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: var(--space-3);
+        padding: 6px var(--space-4);
+        border: 0;
+        text-align: left;
+    }
+
+    .table-card .data-table--cards td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--md-sys-color-on-surface-variant);
+        padding-top: 2px;
+    }
+
+    .table-card .data-table--cards td:not([data-label])::before {
+        display: none;
+    }
+
+    .table-card .data-table--cards .row-actions {
+        justify-content: flex-start;
+    }
+
+    .table-card .data-table--cards .data-table__empty-row {
+        border-bottom: 0;
+        padding: 0;
+    }
+
+    .table-card .data-table--cards .data-table__empty-row td {
+        display: block;
+        padding: 0;
     }
 
     .doc__header,

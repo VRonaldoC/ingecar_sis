@@ -1,10 +1,23 @@
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('Sistema INGECAR iniciado');
-    
-    // Confirmar eliminaciones
-    document.querySelectorAll('.btn-danger').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            if (!confirm('¿Está seguro?')) e.preventDefault();
+document.addEventListener('DOMContentLoaded', function () {
+    // Tablas responsive: toma las etiquetas del encabezado y activa el modo
+    // tarjetas en pantallas pequeñas (ver theme.css).
+    document.querySelectorAll('.table-card .data-table').forEach(function (table) {
+        const headers = Array.from(table.querySelectorAll('thead th'))
+            .map(function (th) { return th.textContent.trim(); });
+
+        table.querySelectorAll('tbody tr').forEach(function (row) {
+            if (row.children.length === 1 && row.children[0].hasAttribute('colspan')) {
+                row.classList.add('data-table__empty-row');
+                return;
+            }
+
+            Array.from(row.children).forEach(function (cell, index) {
+                if (headers[index] && !cell.hasAttribute('data-label')) {
+                    cell.setAttribute('data-label', headers[index]);
+                }
+            });
         });
+
+        table.classList.add('data-table--cards');
     });
 });
