@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // El botón X solo aplica al menú off-canvas; en escritorio el drawer es fijo.
+    document.querySelectorAll('.drawer__close').forEach(function (close) {
+        close.addEventListener('click', function (event) {
+            event.preventDefault();
+            const toggle = document.getElementById('nav-toggle');
+            if (toggle) {
+                toggle.checked = false;
+            }
+        });
+    });
+
     // Tablas responsive: toma las etiquetas del encabezado y activa el modo
     // tarjetas en pantallas pequeñas (ver theme.css).
     document.querySelectorAll('.table-card .data-table').forEach(function (table) {
