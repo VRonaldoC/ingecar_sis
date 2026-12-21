@@ -119,7 +119,23 @@ class RolesIntegrationTest {
         mockMvc.perform(get("/auth/login"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Acceso al Sistema Interno")))
-                .andExpect(content().string(containsString("_csrf")));
+                .andExpect(content().string(containsString("_csrf")))
+                .andExpect(content().string(containsString("manifest.json")));
+    }
+
+    @Test
+    void manifestYServiceWorkerSonPublicos() throws Exception {
+        mockMvc.perform(get("/manifest.json"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("INGECAR")));
+
+        mockMvc.perform(get("/sw.js"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("CACHE_NAME")));
+
+        mockMvc.perform(get("/offline.html"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Reintentar")));
     }
 
     @Test

@@ -67,7 +67,8 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
                 // Recursos estáticos y páginas de acceso
-                .requestMatchers("/css/**", "/js/**", "/img/**", "/favicon.ico", "/error").permitAll()
+                .requestMatchers("/css/**", "/js/**", "/img/**", "/favicon.ico", "/error",
+                        "/manifest.json", "/sw.js", "/offline.html").permitAll()
                 .requestMatchers("/auth/login", "/auth/acceso-denegado").permitAll()
 
                 // Consulta pública por placa (la factura sigue siendo privada)
