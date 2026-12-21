@@ -2037,6 +2037,10 @@ img {
         color: #000;
         font-size: 9px;
         line-height: 1.2;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0;
+        padding: 0;
     }
 
     .drawer,
@@ -2055,8 +2059,23 @@ img {
     }
 
     .public {
+        display: block;
         min-height: 0;
         background: #fff;
+    }
+
+    .public__main,
+    .doc {
+        min-height: 0 !important;
+    }
+
+    .doc:last-child {
+        margin-bottom: 0;
+    }
+
+    .doc__section:last-of-type {
+        break-after: avoid;
+        page-break-after: avoid;
     }
 
     .public__main {

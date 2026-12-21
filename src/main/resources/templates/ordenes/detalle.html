@@ -335,8 +335,8 @@
                     </div>
 
                     <!-- Factura PDF para administración -->
-                    <div class="mt-4" th:if="${esAdmin}">
-                        <a th:href="@{/factura/pdf/{id}(id=${orden.idOrden})}" class="btn btn--outlined">
+                    <div class="mt-4" th:if="${esAdmin or esRecepcion}">
+                        <a th:href="@{/factura/pdf/{id}(id=${orden.idOrden})}" target="_blank" rel="noopener" class="btn btn--outlined">
                             <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
                             Descargar Factura PDF
                         </a>

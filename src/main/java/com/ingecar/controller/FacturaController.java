@@ -36,9 +36,9 @@ public class FacturaController {
     /**
      * Factura PDF de una orden.
      *
-     * El administrador puede descargar cualquiera. El cliente solo la orden
-     * cuya placa consultó previamente en /consulta (el rol Cliente no puede
-     * consultar por otros medios).
+     * El administrador y recepción pueden descargar cualquiera. El cliente
+     * solo la orden cuya placa consultó previamente en /consulta. El técnico
+     * no tiene acceso a facturas.
      */
     @GetMapping("/pdf/{ordenId}")
     public ResponseEntity<byte[]> descargarFactura(@PathVariable Integer ordenId,
@@ -53,7 +53,9 @@ public class FacturaController {
             return ResponseEntity.notFound().build();
         }
 
-        if (!usuario.isAdministrador()) {
+        boolean personalDelTaller = usuario.isAdministrador() || usuario.isRecepcionista();
+
+        if (!personalDelTaller) {
             if (!usuario.isCliente()) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
             }

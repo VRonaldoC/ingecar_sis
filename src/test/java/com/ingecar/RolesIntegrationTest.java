@@ -216,7 +216,8 @@ class RolesIntegrationTest {
 
         mockMvc.perform(get("/recepcion/entrega").session(session))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString(vehiculo.getPlaca())));
+                .andExpect(content().string(containsString(vehiculo.getPlaca())))
+                .andExpect(content().string(containsString("Factura")));
 
         mockMvc.perform(post("/ordenes/entregar/" + orden.getIdOrden()).session(session).with(csrf()))
                 .andExpect(status().is3xxRedirection())
@@ -224,6 +225,10 @@ class RolesIntegrationTest {
 
         assertEquals(OrdenServicio.EstadoOrden.entregado,
                 ordenRepository.findById(orden.getIdOrden()).orElseThrow().getEstado());
+
+        mockMvc.perform(get("/factura/pdf/" + orden.getIdOrden()).session(session))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_PDF_VALUE));
 
         mockMvc.perform(get("/usuarios").session(session))
                 .andExpect(status().isForbidden());
@@ -258,6 +263,9 @@ class RolesIntegrationTest {
                 .andExpect(content().string(containsString("Mis Órdenes")));
 
         mockMvc.perform(post("/ordenes/entregar/" + propia.getIdOrden()).session(session).with(csrf()))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/factura/pdf/" + propia.getIdOrden()).session(session))
                 .andExpect(status().isForbidden());
 
         mockMvc.perform(get("/clientes").session(session))

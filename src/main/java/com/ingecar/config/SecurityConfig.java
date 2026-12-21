@@ -89,8 +89,8 @@ public class SecurityConfig {
                 // Cambios administrativos de estado y eliminación
                 .requestMatchers("/ordenes/actualizar-estado/**", "/ordenes/eliminar/**").hasRole("ADMIN")
 
-                // Factura: solo administración o el cliente autenticado
-                .requestMatchers("/factura/**").hasAnyRole("ADMIN", "CLIENTE")
+                // Factura: administración, recepción o el cliente autenticado
+                .requestMatchers("/factura/**").hasAnyRole("ADMIN", "RECEPCIONISTA", "CLIENTE")
 
                 // Paneles de cada rol
                 .requestMatchers("/recepcion/**").hasAnyRole("ADMIN", "RECEPCIONISTA")

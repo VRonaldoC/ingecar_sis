@@ -142,6 +142,10 @@
                                                     <span class="material-symbols-outlined icon--sm" aria-hidden="true">visibility</span>
                                                     Ver
                                                 </a>
+                                                <a th:href="@{/factura/pdf/{id}(id=${o.idOrden})}" target="_blank" rel="noopener" class="btn btn--text btn--sm">
+                                                    <span class="material-symbols-outlined icon--sm" aria-hidden="true">picture_as_pdf</span>
+                                                    Factura
+                                                </a>
                                                 <form th:action="@{/ordenes/entregar/{id}(id=${o.idOrden})}" method="post">
                                                     <button type="submit" class="btn btn--filled btn--sm"
                                                             onclick="return confirm('¿Confirmar la entrega del vehículo?');">
@@ -184,6 +188,7 @@
                                         <th>Cliente</th>
                                         <th>Fecha entrega</th>
                                         <th class="num">Total</th>
+                                        <th>Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -193,9 +198,15 @@
                                         <td th:text="${o.cliente != null ? o.cliente.nombreCompleto : '-'}">-</td>
                                         <td>[[${o.fechaSalidaEstimada != null ? #temporals.format(o.fechaSalidaEstimada, 'dd/MM/yyyy HH:mm') : '-'}]]</td>
                                         <td class="num money">S/ [[${o.costoTotal != null ? #numbers.formatDecimal(o.costoTotal, 1, 2) : '0.00'}]]</td>
+                                        <td>
+                                            <a th:href="@{/factura/pdf/{id}(id=${o.idOrden})}" target="_blank" rel="noopener" class="btn btn--text btn--sm">
+                                                <span class="material-symbols-outlined icon--sm" aria-hidden="true">picture_as_pdf</span>
+                                                Factura
+                                            </a>
+                                        </td>
                                     </tr>
                                     <tr th:if="${entregadas.empty}">
-                                        <td colspan="5" class="text-muted" style="text-align:center; padding: 24px;">
+                                        <td colspan="6" class="text-muted" style="text-align:center; padding: 24px;">
                                             Todavía no hay vehículos entregados.
                                         </td>
                                     </tr>
