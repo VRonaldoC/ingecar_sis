@@ -63,6 +63,8 @@ public class UsuarioController {
             redirectAttributes.addFlashAttribute("error", "Usuario no encontrado");
             return "redirect:/usuarios";
         }
+        // No exponer el hash en el formulario; si se deja vacío se conserva.
+        usuario.setPassword(null);
         model.addAttribute("usuario", usuario);
         model.addAttribute("roles", Usuario.Rol.values());
         return "usuarios/form";

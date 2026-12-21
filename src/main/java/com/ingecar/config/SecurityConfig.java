@@ -2,6 +2,7 @@ package com.ingecar.config;
 
 import com.ingecar.entity.Usuario;
 import com.ingecar.repository.UsuarioRepository;
+import com.ingecar.service.UsuarioService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -10,7 +11,6 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
@@ -20,17 +20,12 @@ import java.util.Locale;
 /**
  * Seguridad del sistema INGECAR.
  *
- * Las contraseñas actuales de la base de datos están en texto plano, por eso se
- * conserva NoOpPasswordEncoder para no invalidar los usuarios existentes.
+ * Las contraseñas heredadas en texto plano se migran a BCrypt al arrancar y
+ * al iniciar sesión (ver LegacyPasswordEncoder y UsuarioService).
  */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return NoOpPasswordEncoder.getInstance();
-    }
 
     @Bean
     public UserDetailsService userDetailsService(UsuarioRepository usuarioRepository) {
@@ -54,10 +49,12 @@ public class SecurityConfig {
 
     @Bean
     public DaoAuthenticationProvider authenticationProvider(UserDetailsService userDetailsService,
-                                                             PasswordEncoder passwordEncoder) {
+                                                             PasswordEncoder passwordEncoder,
+                                                             UsuarioService usuarioService) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
         provider.setUserDetailsService(userDetailsService);
         provider.setPasswordEncoder(passwordEncoder);
+        provider.setUserDetailsPasswordService(usuarioService);
         return provider;
     }
 

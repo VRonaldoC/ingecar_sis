@@ -12,6 +12,7 @@ import com.ingecar.repository.DetalleServicioRepository;
 import com.ingecar.repository.OrdenServicioRepository;
 import com.ingecar.repository.UsuarioRepository;
 import com.ingecar.repository.VehiculoRepository;
+import com.ingecar.service.UsuarioService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -27,6 +28,7 @@ import java.util.UUID;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -52,6 +54,7 @@ class RolesIntegrationTest {
     @Autowired private OrdenServicioRepository ordenRepository;
     @Autowired private CatalogoServicioRepository catalogoRepository;
     @Autowired private DetalleServicioRepository detalleRepository;
+    @Autowired private UsuarioService usuarioService;
 
     private String unico() {
         return UUID.randomUUID().toString().substring(0, 8);
@@ -108,6 +111,34 @@ class RolesIntegrationTest {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl(destinoEsperado));
         return session;
+    }
+
+    @Test
+    void passwordEnTextoPlanoSeMigraABcryptAlIniciarSesion() throws Exception {
+        Usuario usuario = crearUsuario(Usuario.Rol.recepcionista);
+        assertFalse(usuario.getPassword().startsWith("{bcrypt}"));
+
+        login(usuario.getNombreUsuario(), "pass123", "/recepcion");
+
+        Usuario migrado = usuarioRepository.findById(usuario.getIdUsuario()).orElseThrow();
+        assertTrue(migrado.getPassword().startsWith("{bcrypt}"));
+
+        // El segundo inicio de sesión ya valida contra el hash BCrypt
+        login(usuario.getNombreUsuario(), "pass123", "/recepcion");
+    }
+
+    @Test
+    void usuarioNuevoSeGuardaConPasswordBcrypt() throws Exception {
+        Usuario usuario = new Usuario();
+        usuario.setNombreUsuario("nuevo_" + unico());
+        usuario.setPassword("secreto123");
+        usuario.setNombreCompleto("Usuario Nuevo");
+        usuario.setRol(Usuario.Rol.recepcionista);
+
+        Usuario guardado = usuarioService.guardar(usuario);
+
+        assertTrue(guardado.getPassword().startsWith("{bcrypt}"));
+        login(guardado.getNombreUsuario(), "secreto123", "/recepcion");
     }
 
     @Test
