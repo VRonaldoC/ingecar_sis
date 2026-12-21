@@ -4,12 +4,12 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title>Factura INGECAR</title>
     <style type="text/css">
-        @page { size: A4; margin: 16mm 14mm; }
+        @page { size: A4; margin: 12mm 12mm; }
 
         body {
             font-family: Helvetica, Arial, sans-serif;
-            font-size: 9.5pt;
-            line-height: 1.35;
+            font-size: 8.5pt;
+            line-height: 1.3;
             color: #1a1c1e;
             margin: 0;
         }
@@ -17,134 +17,248 @@
         h1, h2, h3, p { margin: 0; }
 
         .company-name {
-            font-size: 14pt;
+            font-size: 13pt;
             font-weight: bold;
-            letter-spacing: 0.4pt;
+            letter-spacing: 0.3pt;
             color: #1565C0;
         }
 
         .company-sub {
-            font-size: 9pt;
+            font-size: 8.5pt;
             color: #434653;
-            margin-top: 2px;
+            margin-top: 1px;
         }
 
         .company-meta {
-            font-size: 8pt;
+            margin-top: 4px;
+            border-collapse: collapse;
+            font-size: 7.5pt;
             color: #434653;
-            margin-top: 6px;
+        }
+
+        .company-meta td {
+            padding: 0 4px 0 0;
+            vertical-align: top;
+        }
+
+        .company-meta .label {
+            font-weight: bold;
+            color: #1a1c1e;
+            white-space: nowrap;
+        }
+
+        .meta {
+            text-align: right;
+            vertical-align: top;
         }
 
         .doc-type {
-            font-size: 11pt;
+            font-size: 8pt;
             font-weight: bold;
-            letter-spacing: 0.6pt;
+            letter-spacing: 0.8pt;
             color: #1565C0;
         }
 
         .doc-number {
             font-size: 13pt;
             font-weight: bold;
-            margin-top: 2px;
+            margin-top: 1px;
         }
 
-        .doc-meta {
-            font-size: 8pt;
+        .state {
+            display: inline-block;
+            margin-top: 3px;
+            padding: 1px 6px;
+            border: 1px solid #737784;
+            border-radius: 3px;
+            font-size: 7pt;
+            font-weight: bold;
+            letter-spacing: 0.5pt;
+            background-color: #E5EAED;
             color: #434653;
-            margin-top: 4px;
+        }
+
+        .state--pendiente { background-color: #FFE7B3; color: #3D2A00; border-color: #8A5A00; }
+        .state--proceso { background-color: #DAE2FF; color: #001B3D; border-color: #1565C0; }
+        .state--completado { background-color: #D3F0DC; color: #00210E; border-color: #1B6E3C; }
+        .state--entregado { background-color: #E5EAED; color: #434653; border-color: #737784; }
+
+        .meta-line {
+            margin-top: 2px;
+            font-size: 7.5pt;
+            color: #434653;
         }
 
         .rule {
             border-top: 1.5px solid #1565C0;
-            margin: 10px 0 12px;
+            margin: 7px 0 8px;
+        }
+
+        .section {
+            margin-bottom: 7px;
         }
 
         .section-title {
-            font-size: 9pt;
+            margin-bottom: 3px;
+            padding-left: 5px;
+            border-left: 3px solid #1565C0;
+            font-size: 8pt;
             font-weight: bold;
             letter-spacing: 0.5pt;
             text-transform: uppercase;
             color: #1565C0;
-            margin: 12px 0 5px;
         }
 
-        table { border-collapse: collapse; width: 100%; }
+        table.data {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.5pt;
+        }
 
         table.data th {
+            padding: 3px 5px;
             text-align: left;
-            font-size: 7.5pt;
+            font-size: 6.8pt;
+            font-weight: bold;
+            letter-spacing: 0.3pt;
             text-transform: uppercase;
-            letter-spacing: 0.4pt;
             color: #434653;
-            padding: 5px 6px;
-            border-bottom: 1px solid #c3c6d5;
-            background-color: #f1f4f6;
+            background-color: #F1F4F6;
+            border-bottom: 1px solid #C3C6D5;
         }
 
         table.data td {
-            padding: 5px 6px;
-            border-bottom: 1px solid #dfe2f1;
+            padding: 3px 5px;
             vertical-align: top;
+            border-bottom: 1px solid #DFE2F1;
         }
 
-        table.data tr.total-row td {
-            font-weight: bold;
-            background-color: #f1f4f6;
-            border-top: 1px solid #737784;
+        table.data tr:last-child td {
+            border-bottom: 0;
         }
 
         .num { text-align: right; font-family: monospace; }
-        .plate { font-family: monospace; font-weight: bold; letter-spacing: 1pt; }
-        .muted { color: #434653; }
 
-        .cost-table { width: 260px; margin-left: auto; margin-top: 8px; }
-        .cost-table td { padding: 3px 6px; }
+        .plate {
+            display: inline-block;
+            padding: 1px 5px;
+            border: 1px solid #1a1c1e;
+            border-radius: 2px;
+            font-family: monospace;
+            font-weight: bold;
+            letter-spacing: 0.8pt;
+            font-size: 7.5pt;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 1px 5px;
+            border: 1px solid #737784;
+            border-radius: 3px;
+            font-size: 7pt;
+            color: #434653;
+            background-color: #F1F4F6;
+        }
+
+        .total-services td {
+            background-color: #F7F9FA;
+            border-top: 1px solid #737784;
+            font-weight: bold;
+        }
+
+        .cost-table {
+            width: 270px;
+            margin-left: auto;
+            margin-top: 4px;
+            border-collapse: collapse;
+            font-size: 8pt;
+        }
+
+        .cost-table td {
+            padding: 2px 5px;
+        }
+
         .cost-table .label { color: #434653; }
         .cost-table .amount { text-align: right; font-family: monospace; }
-        .cost-table .total {
-            font-weight: bold;
-            font-size: 11pt;
+
+        .cost-table .total td {
+            padding-top: 4px;
             border-top: 1px solid #737784;
-            padding-top: 5px;
+            font-size: 10pt;
+            font-weight: bold;
         }
+
+        .cost-note {
+            margin-top: 3px;
+            text-align: right;
+            font-size: 6.8pt;
+            color: #434653;
+        }
+
+        .contact-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.5pt;
+        }
+
+        .contact-table td {
+            width: 33%;
+            padding: 3px 6px 3px 0;
+            vertical-align: top;
+        }
+
+        .contact-table strong {
+            display: block;
+            margin-bottom: 1px;
+        }
+
+        .muted { color: #434653; }
 
         .footer {
-            margin-top: 18px;
-            padding-top: 8px;
-            border-top: 1px solid #c3c6d5;
-            font-size: 7.5pt;
+            margin-top: 10px;
+            padding-top: 5px;
+            border-top: 1px solid #C3C6D5;
+            font-size: 6.8pt;
+            line-height: 1.35;
             color: #434653;
-        }
-
-        .note {
-            margin-top: 8px;
-            padding: 6px 8px;
-            background-color: #f1f4f6;
-            font-size: 8pt;
-            color: #434653;
+            text-align: center;
         }
     </style>
 </head>
 <body>
 
-    <!-- Encabezado -->
-    <table>
+    <!-- Encabezado del documento -->
+    <table style="width: 100%; border-collapse: collapse;">
         <tr>
             <td style="width: 62%; vertical-align: top;">
                 <div class="company-name">TALLER MECATRÓNICA INGECAR</div>
-                <div class="company-sub">Especialistas Automotrices · Quenaya, Puno</div>
-                <div class="company-meta">
-                    Av. Huancane, Juliaca - Puno, Perú<br />
-                    RUC 20609924871 · Tel. 921230909<br />
-                    ingecar@gmail.com
-                </div>
+                <div class="company-sub">(Quenaya) - Especialistas Automotrices</div>
+                <table class="company-meta">
+                    <tr><td class="label">Dirección</td><td>AV. Huancane, Juliaca - Puno, Perú</td></tr>
+                    <tr><td class="label">RUC</td><td>20609924871</td></tr>
+                    <tr><td class="label">Teléfono</td><td>921230909</td></tr>
+                    <tr><td class="label">Email</td><td>ingecar@gmail.com</td></tr>
+                    <tr><td class="label">Sector</td><td>Servicios de mantenimiento y reparación automotriz</td></tr>
+                </table>
             </td>
-            <td style="width: 38%; vertical-align: top; text-align: right;">
+            <td class="meta" style="width: 38%;">
                 <div class="doc-type">FACTURA DE SERVICIO</div>
-                <div class="doc-number">Orden #<span th:text="${orden.idOrden}">0</span></div>
-                <div class="doc-meta">
-                    Emitida: <span th:text="${orden.fechaIngreso != null ? #temporals.format(orden.fechaIngreso, 'dd/MM/yyyy HH:mm') : '-'}">-</span><br />
-                    Estado: <span th:text="${orden.estado != null ? #strings.capitalize(#strings.replace(orden.estado.name(), '_', ' ')) : '-'}">-</span>
+                <div class="doc-number" th:text="${'ORDEN #' + orden.idOrden}">ORDEN #1</div>
+                <span class="state"
+                      th:classappend="${'state--' + #strings.replace(#strings.toLowerCase(orden.estado.name()), 'en_proceso', 'proceso')}"
+                      th:switch="${orden.estado.name()}">
+                    <span th:case="'pendiente'">PENDIENTE</span>
+                    <span th:case="'en_proceso'">EN PROCESO</span>
+                    <span th:case="'completado'">COMPLETADO</span>
+                    <span th:case="'entregado'">ENTREGADO</span>
+                </span>
+                <div class="meta-line">
+                    <strong>Fecha Ingreso:</strong>
+                    <span th:text="${orden.fechaIngreso != null ? #temporals.format(orden.fechaIngreso, 'dd/MM/yyyy HH:mm') : '-'}">-</span>
+                </div>
+                <div class="meta-line" th:if="${orden.fechaSalidaEstimada != null}">
+                    <strong>Entrega Estimada:</strong>
+                    <span th:text="${#temporals.format(orden.fechaSalidaEstimada, 'dd/MM/yyyy HH:mm')}">-</span>
                 </div>
             </td>
         </tr>
@@ -153,114 +267,149 @@
     <div class="rule"></div>
 
     <!-- Cliente -->
-    <div class="section-title">Datos del Cliente</div>
-    <table class="data">
-        <tr>
-            <th style="width: 18%;">DNI</th>
-            <th style="width: 40%;">Nombre completo</th>
-            <th style="width: 20%;">Teléfono</th>
-            <th style="width: 22%;">Email</th>
-        </tr>
-        <tr>
-            <td th:text="${orden.cliente != null ? orden.cliente.dni : '-'}">-</td>
-            <td th:text="${orden.cliente != null ? orden.cliente.nombreCompleto : '-'}">-</td>
-            <td th:text="${orden.cliente != null ? orden.cliente.telefono : '-'}">-</td>
-            <td th:text="${orden.cliente != null ? orden.cliente.email : '-'}">-</td>
-        </tr>
-        <tr>
-            <th>Dirección</th>
-            <td colspan="3" th:text="${orden.cliente != null ? orden.cliente.direccion : '-'}">-</td>
-        </tr>
-    </table>
+    <div class="section">
+        <div class="section-title">Información del Cliente</div>
+        <table class="data">
+            <tr>
+                <th style="width: 15%;">DNI</th>
+                <th style="width: 38%;">Nombre Completo</th>
+                <th style="width: 18%;">Teléfono</th>
+                <th style="width: 17%;">Email</th>
+                <th style="width: 12%;">Fecha Registro</th>
+            </tr>
+            <tr>
+                <td th:text="${orden.cliente != null ? orden.cliente.dni : '-'}">-</td>
+                <td th:text="${orden.cliente != null ? orden.cliente.nombreCompleto : '-'}">-</td>
+                <td th:text="${orden.cliente != null ? orden.cliente.telefono : '-'}">-</td>
+                <td th:text="${orden.cliente != null ? orden.cliente.email : '-'}">-</td>
+                <td th:text="${orden.cliente != null and orden.cliente.fechaRegistro != null ? #temporals.format(orden.cliente.fechaRegistro, 'dd/MM/yyyy') : 'No registrada'}">-</td>
+            </tr>
+        </table>
+    </div>
 
     <!-- Vehículo -->
-    <div class="section-title">Datos del Vehículo</div>
-    <table class="data">
-        <tr>
-            <th style="width: 18%;">Placa</th>
-            <th style="width: 25%;">Marca</th>
-            <th style="width: 25%;">Modelo</th>
-            <th style="width: 10%;">Año</th>
-            <th style="width: 12%;">Color</th>
-            <th style="width: 10%;">Km</th>
-        </tr>
-        <tr>
-            <td class="plate" th:text="${orden.vehiculo != null ? orden.vehiculo.placa : '-'}">-</td>
-            <td th:text="${orden.vehiculo != null ? orden.vehiculo.marca : '-'}">-</td>
-            <td th:text="${orden.vehiculo != null ? orden.vehiculo.modelo : '-'}">-</td>
-            <td th:text="${orden.vehiculo != null ? orden.vehiculo.anio : '-'}">-</td>
-            <td th:text="${orden.vehiculo != null ? orden.vehiculo.color : '-'}">-</td>
-            <td th:text="${orden.vehiculo != null ? orden.vehiculo.kilometraje : '-'}">-</td>
-        </tr>
-    </table>
+    <div class="section">
+        <div class="section-title">Información del Vehículo</div>
+        <table class="data">
+            <tr>
+                <th style="width: 15%;">Placa</th>
+                <th style="width: 20%;">Marca</th>
+                <th style="width: 20%;">Modelo</th>
+                <th style="width: 10%;">Año</th>
+                <th style="width: 15%;">Color</th>
+                <th style="width: 20%;">Kilometraje</th>
+            </tr>
+            <tr>
+                <td><span class="plate" th:text="${orden.vehiculo != null ? orden.vehiculo.placa : '-'}">-</span></td>
+                <td th:text="${orden.vehiculo != null ? orden.vehiculo.marca : '-'}">-</td>
+                <td th:text="${orden.vehiculo != null ? orden.vehiculo.modelo : '-'}">-</td>
+                <td th:text="${orden.vehiculo != null ? orden.vehiculo.anio : '-'}">-</td>
+                <td th:text="${orden.vehiculo != null ? orden.vehiculo.color : '-'}">-</td>
+                <td th:text="${orden.vehiculo != null ? orden.vehiculo.kilometraje + ' km' : '-'}">-</td>
+            </tr>
+        </table>
+    </div>
 
     <!-- Personal -->
-    <div class="section-title">Personal a Cargo</div>
-    <table class="data">
-        <tr>
-            <th style="width: 25%;">Responsable</th>
-            <th>Nombre</th>
-        </tr>
-        <tr>
-            <td>Recepción</td>
-            <td th:text="${orden.usuarioRecepcion != null ? orden.usuarioRecepcion.nombreCompleto : 'No asignado'}">No asignado</td>
-        </tr>
-        <tr>
-            <td>Técnico</td>
-            <td th:text="${orden.tecnicoAsignado != null ? orden.tecnicoAsignado.nombreCompleto : 'No asignado'}">No asignado</td>
-        </tr>
-    </table>
+    <div class="section">
+        <div class="section-title">Personal a Cargo</div>
+        <table class="data">
+            <tr>
+                <th style="width: 20%;">Tipo</th>
+                <th>Nombre</th>
+                <th style="width: 20%;">Rol</th>
+            </tr>
+            <tr>
+                <td><span class="tag">Recepción</span></td>
+                <td th:text="${orden.usuarioRecepcion != null ? orden.usuarioRecepcion.nombreCompleto : 'No asignado'}">-</td>
+                <td>Recepcionista</td>
+            </tr>
+            <tr>
+                <td><span class="tag">Técnico</span></td>
+                <td th:text="${orden.tecnicoAsignado != null ? orden.tecnicoAsignado.nombreCompleto : 'No asignado'}">-</td>
+                <td>Técnico</td>
+            </tr>
+        </table>
+    </div>
 
     <!-- Servicios -->
-    <div class="section-title">Servicios Realizados</div>
-    <table class="data" th:if="${detalles != null and !detalles.isEmpty()}">
-        <tr>
-            <th style="width: 6%;">#</th>
-            <th style="width: 28%;">Servicio</th>
-            <th style="width: 34%;">Descripción</th>
-            <th style="width: 8%;">Cant.</th>
-            <th style="width: 12%;" class="num">P. Unit.</th>
-            <th style="width: 12%;" class="num">Subtotal</th>
-        </tr>
-        <tr th:each="d, stat : ${detalles}">
-            <td th:text="${stat.count}">1</td>
-            <td th:text="${d.servicio != null ? d.servicio.nombreServicio : '-'}">-</td>
-            <td th:text="${d.servicio != null ? d.servicio.descripcion : '-'}">-</td>
-            <td th:text="${d.cantidad}">1</td>
-            <td class="num" th:text="${'S/ ' + #numbers.formatDecimal(d.precioUnitario != null ? d.precioUnitario : 0, 1, 2)}">S/ 0.00</td>
-            <td class="num" th:text="${'S/ ' + #numbers.formatDecimal(d.subtotal != null ? d.subtotal : 0, 1, 2)}">S/ 0.00</td>
-        </tr>
-    </table>
-    <table class="data" th:if="${detalles == null or detalles.isEmpty()}">
-        <tr>
-            <td class="muted">No se registraron servicios detallados para esta orden.</td>
-        </tr>
-    </table>
+    <div class="section">
+        <div class="section-title">Servicios Realizados</div>
+        <table class="data" th:if="${detalles != null and !detalles.isEmpty()}">
+            <tr>
+                <th style="width: 5%;">#</th>
+                <th style="width: 24%;">Servicio</th>
+                <th style="width: 31%;">Descripción</th>
+                <th style="width: 7%;">Cant.</th>
+                <th style="width: 16%;" class="num">Precio Unitario</th>
+                <th style="width: 17%;" class="num">Subtotal</th>
+            </tr>
+            <tr th:each="d, stat : ${detalles}">
+                <td th:text="${stat.count}">1</td>
+                <td th:text="${d.servicio != null ? d.servicio.nombreServicio : '-'}">-</td>
+                <td th:text="${d.servicio != null ? d.servicio.descripcion : '-'}">-</td>
+                <td th:text="${d.cantidad}">1</td>
+                <td class="num" th:text="${'S/ ' + #numbers.formatDecimal(d.precioUnitario != null ? d.precioUnitario : 0, 1, 2)}">S/ 0.00</td>
+                <td class="num" th:text="${'S/ ' + #numbers.formatDecimal(d.subtotal != null ? d.subtotal : 0, 1, 2)}">S/ 0.00</td>
+            </tr>
+            <tr class="total-services">
+                <td colspan="5" class="num">Total Servicios:</td>
+                <td class="num" th:text="${'S/ ' + #numbers.formatDecimal(subtotal, 1, 2)}">S/ 0.00</td>
+            </tr>
+        </table>
+        <table class="data" th:if="${detalles == null or detalles.isEmpty()}">
+            <tr>
+                <td class="muted">No se registraron servicios detallados para esta orden.</td>
+            </tr>
+        </table>
+    </div>
 
-    <!-- Totales -->
-    <table class="cost-table">
-        <tr>
-            <td class="label">Subtotal</td>
-            <td class="amount" th:text="${'S/ ' + #numbers.formatDecimal(subtotal, 1, 2)}">S/ 0.00</td>
-        </tr>
-        <tr>
-            <td class="label">IGV (18%)</td>
-            <td class="amount" th:text="${'S/ ' + #numbers.formatDecimal(igv, 1, 2)}">S/ 0.00</td>
-        </tr>
-        <tr>
-            <td class="total">TOTAL A PAGAR</td>
-            <td class="total amount" th:text="${'S/ ' + #numbers.formatDecimal(total, 1, 2)}">S/ 0.00</td>
-        </tr>
-    </table>
+    <!-- Resumen de costos -->
+    <div class="section">
+        <div class="section-title">Resumen de Costos</div>
+        <table class="cost-table">
+            <tr>
+                <td class="label">Subtotal</td>
+                <td class="amount" th:text="${'S/ ' + #numbers.formatDecimal(subtotal, 1, 2)}">S/ 0.00</td>
+            </tr>
+            <tr>
+                <td class="label">IGV (18%)</td>
+                <td class="amount" th:text="${'S/ ' + #numbers.formatDecimal(igv, 1, 2)}">S/ 0.00</td>
+            </tr>
+            <tr class="total">
+                <td>TOTAL ESTIMADO</td>
+                <td class="amount" th:text="${'S/ ' + #numbers.formatDecimal(total, 1, 2)}">S/ 0.00</td>
+            </tr>
+        </table>
+        <p class="cost-note">Nota: Los precios son estimados y pueden variar según la complejidad del servicio.</p>
+    </div>
 
-    <div class="note">
-        Precios expresados en soles (S/). El diagnóstico puede variar según la complejidad del servicio.
-        Garantía de 90 días en mano de obra y repuestos instalados.
+    <!-- Garantía y contacto -->
+    <div class="section">
+        <div class="section-title">Información de Garantía y Contacto</div>
+        <table class="contact-table">
+            <tr>
+                <td>
+                    <strong>Garantía del Servicio</strong>
+                    <span class="muted">90 días en mano de obra y repuestos instalados</span>
+                </td>
+                <td>
+                    <strong>Atención al Cliente</strong>
+                    <span class="muted">Martes a Sábado: 8:00 AM - 6:00 PM</span><br />
+                    <span class="muted">Domingo y Lunes: Cerrado</span>
+                </td>
+                <td>
+                    <strong>Visítenos</strong>
+                    <span class="muted">AV. Huancane, Juliaca - Puno</span><br />
+                    <span class="muted">Perú</span>
+                </td>
+            </tr>
+        </table>
     </div>
 
     <div class="footer">
-        Taller Mecatrónica INGECAR · Av. Huancane, Juliaca - Puno · RUC 20609924871 · Tel. 921230909<br />
-        Horario de atención: Martes a Sábado, 8:00 AM - 6:00 PM. Documento generado electrónicamente.
+        Taller Mecatrónica INGECAR · AV. Huancane, Juliaca - Puno · RUC 20609924871 · Tel. 921230909<br />
+        Documento generado electrónicamente · Precios expresados en soles (S/)
     </div>
 
 </body>
